@@ -34,7 +34,7 @@ summary::-webkit-details-marker{display:none}summary span:last-child{color:var(-
 .said{width:fit-content;max-width:88%;margin:22px 0 22px auto;border:1.5px dashed var(--yellow);border-radius:6px;padding:9px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .board p{margin:9px 0}.board ul,.board ol{margin:9px 0;padding-left:1.4em}.board strong{color:var(--yellow)}.board{overflow-wrap:anywhere}
 .scroll{overflow-x:auto}table{border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:6px 11px;text-align:left}
-.after{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.vnote{align-self:center}.after{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .oops{border-left:0;background:var(--deep);border-radius:6px;padding:10px 14px}
 form{position:fixed;inset:auto 0 0;background:var(--wood);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 form .in{display:flex;gap:10px;align-items:flex-end}
@@ -219,20 +219,37 @@ function draw(out, text) {
 }
 
 const SAY = {'β': ' beta ', 'α': ' alpha ', 'σ': ' sigma ', 'ρ': ' rho ', '×': ' times ', '÷': ' divided by ', '=': ' equals ', '−': ' minus ', '√': ' square root of ', '₹': ' rupees '};
-let talking = null;
-function hush() { if (talking) { talking.textContent = 'Listen'; talking = null; } try { tts?.stop(); } catch {} try { window.speechSynthesis?.cancel(); } catch {} }
+let talking = null, turn = 0;
+const synth = window.speechSynthesis; try { synth?.getVoices(); } catch {} // asks the browser to load its voices early
+function hush() { turn++; if (talking) { talking.textContent = 'Listen'; talking = null; } try { tts?.stop(); } catch {} try { synth?.cancel(); } catch {} }
+// An Indian voice on this device: English first tries Indian English, then a Hindi voice, which reads English with an Indian accent.
+function indianVoice(lang) {
+  const all = synth?.getVoices() || [], tag = v => v.lang.replace('_', '-').toLowerCase();
+  for (const want of {en: ['en-in', 'hi-in'], hi: ['hi-in'], gu: ['gu-in']}[lang]) {
+    const fit = all.filter(v => tag(v).startsWith(want)); if (fit.length) return fit.find(v => /natural|neural|google|enhanced|premium/i.test(v.name)) || fit[0];
+  }
+  return null;
+}
 function listen(b, board) {
   if (talking === b) return hush(); hush();
-  const parts = [...board.querySelectorAll('h3,p,li')].map(n => n.textContent.replace(/[βασρ×÷=−√₹]/g, c => SAY[c]).trim()).filter(Boolean);
+  const parts = [...board.querySelectorAll('h3,p,li')].map(n => n.textContent.replace(/[βασρ×÷=−√₹]/g, c => SAY[c]).replace(/\bRf\b/g, 'R F').replace(/\bRm\b/g, 'R M').replace(/\bRp\b/g, 'R P').replace(/ x /g, ' times ').replace(/ - /g, ' minus ').trim()).filter(Boolean);
   if (!parts.length) return;
-  const all = parts.join(' '), lang = /[\u0A80-\u0AFF]/.test(all) ? 'gu' : /[\u0900-\u097F]/.test(all) ? 'hi' : 'en';
-  const end = () => { if (talking === b) { talking = null; b.textContent = 'Listen'; } }, fail = () => { if (talking === b) talking = null; b.textContent = 'Voice not available here'; b.disabled = true; };
+  const all = parts.join(' '), lang = /[\u0A80-\u0AFF]/.test(all) ? 'gu' : /[\u0900-\u097F]/.test(all) ? 'hi' : 'en', mine = turn;
+  const note = t => { let n = b.nextElementSibling; if (!n?.classList.contains('vnote')) { n = el('span', '', 'vnote dim'); b.after(n); } n.textContent = t; };
+  const end = () => { if (mine === turn && talking === b) { talking = null; b.textContent = 'Listen'; } };
+  const NONE = {en: 'No Indian English voice on this device.', hi: 'No Hindi voice on this device.', gu: 'No Gujarati voice on this device.'}[lang];
+  const claudeVoice = () => {
+    if (mine !== turn) return;
+    if (!tts) { note(NONE + ' Add one in the text-to-speech settings.'); return end(); }
+    note(NONE + ' Using the standard voice.'); tts.speak(parts.map(text => ({text: text.slice(0, 1900)}))).then(end, end);
+  };
   talking = b; b.textContent = 'Stop';
-  if (tts) return void tts.speak(parts.map(text => ({text: text.slice(0, 1900)}))).then(end, e => ['not_granted', 'capability_disabled'].includes(e?.code) ? fail() : end());
-  const synth = window.speechSynthesis; if (!synth) return fail();
-  const voices = synth.getVoices(), voice = voices.find(v => v.lang.replace('_', '-') === lang + '-IN') || voices.find(v => v.lang.startsWith(lang));
-  if (voices.length && !voice) return fail();
-  parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); u.lang = lang + '-IN'; if (voice) u.voice = voice; u.rate = .95; u.onerror = end; if (i === parts.length - 1) u.onend = end; synth.speak(u); });
+  const voice = indianVoice(lang), listed = synth?.getVoices().length;
+  if (!synth || (listed && !voice)) return claudeVoice();
+  let started = false; // some phones list no voices but still speak when given the language
+  parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); if (voice) u.voice = voice; u.lang = voice ? voice.lang.replace('_', '-') : lang + '-IN'; u.rate = .92;
+    u.onstart = () => { started = true; }; u.onerror = () => { if (mine === turn && !started) { started = true; synth.cancel(); claudeVoice(); } else end(); }; if (i === parts.length - 1) u.onend = end; synth.speak(u); });
+  setTimeout(() => { if (mine === turn && !started) { started = true; synth.cancel(); claudeVoice(); } }, 4000);
 }
 
 function after(board) { const d = el('div', '', 'after'), b = el('button', 'Listen'); b.type = 'button'; b.onclick = () => listen(b, board); d.append(b); return d; }
@@ -255,11 +272,12 @@ function path() {
     if (ok) t.append(el('div', `Finished, ${best[l.id]} of ${l.questions.length} right first time`, 'dim')); b.append(el('b', String(i + 1)), t); b.onclick = () => begin(l.id); li.append(b); return li; }));
 }
 function begin(id) { const l = D.lessons.find(x => x.id === id); hush(); now = {id, card: 0, queue: l.questions.map((_, i) => i), missed: []}; show(); scrollTo(0, 0); step(); }
-function leave() { now = null; path(); show(); scrollTo(0, 0); }
+function leave() { hush(); now = null; path(); show(); scrollTo(0, 0); }
 function step() {
   const l = D.lessons.find(x => x.id === now.id), s = $('stage'), total = l.cards.length + l.questions.length, gone = now.card + (l.questions.length - new Set(now.queue).size), pct = Math.round(gone / total * 100);
   $('ltitle').textContent = l.title; $('track').firstElementChild.style.width = pct + '%'; $('track').setAttribute('aria-valuenow', pct); s.replaceChildren();
-  if (now.card < l.cards.length) { s.append(rich(l.cards[now.card], 'idea'), press(now.card === l.cards.length - 1 ? 'Test me' : 'Next', () => { now.card++; step(); })); return s.focus({preventScroll: true}); }
+  hush();
+  if (now.card < l.cards.length) { const row = el('div', '', 'after'); row.append(press(now.card === l.cards.length - 1 ? 'Test me' : 'Next', () => { now.card++; step(); }), press('Listen', e => listen(e.currentTarget, s), '')); s.append(rich(l.cards[now.card], 'idea'), row); return s.focus({preventScroll: true}); }
   if (!now.queue.length) {
     const right = l.questions.length - now.missed.length; best[l.id] = Math.max(best[l.id] || 0, right); try { localStorage.setItem(PKEY, JSON.stringify(best)); } catch {}
     const nextL = D.lessons[D.lessons.indexOf(l) + 1]; s.append(rich(`Lesson finished. You got **${right} of ${l.questions.length}** right the first time.`, 'idea'));
