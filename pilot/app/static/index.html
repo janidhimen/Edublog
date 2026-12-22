@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BBA Study Desk (pilot)</title>
+<link rel="manifest" href="/static/manifest.webmanifest"><link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="gate" hidden>
+  <h1>BBA Study Desk</h1>
+  <p>Help with Investment and Portfolio Management, and with exam circulars, for the Semester 6 pilot class.</p>
+  <form>
+    <label for="code">Class code from your teacher</label>
+    <input id="code" autocomplete="off" required>
+    <p class="error" role="alert" hidden></p>
+    <button class="main">Start</button>
+  </form>
+  <p class="soft">This is a college pilot, not an official university service. Your questions are sent to an AI service and saved so staff can improve the answers. Please do not type names, phone numbers or enrolment numbers.</p>
+</main>
+<div class="chat" hidden>
+  <header><h1>BBA Study Desk</h1><button id="fresh" type="button">New chat</button></header>
+  <main id="log" aria-live="polite"></main>
+  <form class="composer">
+    <textarea id="q" rows="1" maxlength="4000" placeholder="Ask in English, ગુજરાતી or हिन्दी" aria-label="Your question"></textarea>
+    <button class="main">Ask</button>
+  </form>
+</div>
+<script src="/static/chat.js"></script>
+</body>
+</html>
