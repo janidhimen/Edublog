@@ -116,7 +116,7 @@ def ask(body: Ask):
         if con.execute(f"SELECT COUNT(*) {today} AND session=?", (body.session,)).fetchone()[0] >= config.PER_STUDENT:
             raise HTTPException(429, "You have used all your questions for today. Please come back tomorrow.")
         history = con.execute("SELECT question,answer FROM messages WHERE session=? AND answer<>''"
-                              " ORDER BY id DESC LIMIT 6", (body.session,)).fetchall()
+                              " ORDER BY id DESC LIMIT 12", (body.session,)).fetchall()
         row = con.execute("INSERT INTO messages(session,question) VALUES(?,?)", (body.session, question)).lastrowid
     try:
         result = tutor.answer(question, [(h["question"], h["answer"]) for h in reversed(history)])

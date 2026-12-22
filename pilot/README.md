@@ -5,6 +5,8 @@ A question-and-answer site for one class: Third Year BBA, Semester 6, **DSE-3 In
 
 - **Teaching:** explains the five units and works numericals with exact calculators (risk and return, two-asset
   Markowitz, CAPM, Single Index, Sharpe/Treynor/Jensen, NAV and loads, SIP, RSI, MACD).
+- **Classroom style:** a student can start a class on any syllabus topic. The assistant teaches one idea at a time, asks a
+  question, waits, and responds to the reply. "Listen" reads an answer aloud with the device's built-in voice.
 - **Circulars:** checks https://www.vnsgu.ac.in/circulars daily and has the AI read each PDF, scans included.
   Students see a circular only after staff approve its notes at `/admin`.
 - **Unknowns:** the assistant is told to refer students to the office rather than guess. Those questions are listed at `/admin`.

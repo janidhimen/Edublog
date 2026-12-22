@@ -43,32 +43,55 @@ function render(text) {
 }
 
 async function welcome() {
-  log.replaceChildren(el('p', 'Ask about a topic, a numerical or an exam circular. Or start with a unit:'));
+  hush();
+  log.replaceChildren(el('p', 'Type any doubt, numerical or exam circular question below. Or choose a topic and start a class:'));
   try {
     const s = await (await fetch('/api/syllabus')).json();
-    s.units.forEach(u => { const b = el('button', '', 'unit'); b.append(el('span', `${u.no}. ${u.title}`), el('span', u.weight + '%', 'soft'));
-      b.onclick = () => ask(`Give me a short overview of Unit ${u.no}, ${u.title}, and what I should study first.`); log.append(b); });
+    s.units.forEach(u => {
+      const d = el('details'), top = el('summary'); top.append(`${u.no}. ${u.title} `, el('span', u.weight + '%', 'soft')); d.append(top);
+      u.topics.forEach(t => { const b = el('button', t, 'topic'); b.onclick = () => ask(`Start a class on this topic from Unit ${u.no}: ${t}`); d.append(b); });
+      log.append(d);
+    });
   } catch { /* the question box still works */ }
 }
 
+// Reads an answer aloud with the voice built into the phone or computer.
+const SAY = {'β': ' beta ', 'α': ' alpha ', 'σ': ' sigma ', 'ρ': ' rho ', '×': ' times ', '÷': ' divided by ', '=': ' equals ', '−': ' minus ', '√': ' square root of ', '₹': ' rupees '};
+function hush() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function listenButton(content) {
+  const b = el('button', 'Listen'); let on = false;
+  const done = () => { on = false; b.textContent = 'Listen'; };
+  b.onclick = () => {
+    const was = on; hush(); if (was) return done();
+    const parts = [...content.querySelectorAll('h3,p,li')].map(n => n.textContent.replace(/[βασρ×÷=−√₹]/g, c => SAY[c]));
+    const all = parts.join(' '), lang = /[\u0A80-\u0AFF]/.test(all) ? 'gu-IN' : /[\u0900-\u097F]/.test(all) ? 'hi-IN' : 'en-IN';
+    const voices = speechSynthesis.getVoices(), voice = voices.find(v => v.lang.replace('_', '-') === lang) || voices.find(v => v.lang.startsWith(lang.slice(0, 2)));
+    if (voices.length && !voice) { b.textContent = 'No voice for this language on this device'; b.disabled = true; return; }
+    on = true; b.textContent = 'Stop';
+    parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); u.lang = lang; if (voice) u.voice = voice; u.rate = 0.95;
+      u.onerror = done; if (i === parts.length - 1) u.onend = done; speechSynthesis.speak(u); });
+  };
+  return b;
+}
+
 function addReply(r) {
-  const d = el('div', '', 'reply'); d.append(render(r.text));
+  const d = el('div', '', 'reply'); const content = render(r.text); d.append(content);
   if (r.sources.length) {
     const s = el('div', 'Circulars used:', 'sources');
     r.sources.forEach(c => { const p = el('p'), a = el('a', `${c.title}, no. ${c.number}`); a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a, ` (dated ${c.issued_on.split('-').reverse().join('-')})`); s.append(p); });
     d.append(s);
   }
-  const rate = el('div', '', 'rate');
+  const rate = el('div', '', 'rate'), votes = el('span', '', 'rate'); if ('speechSynthesis' in window) rate.append(listenButton(content)); rate.append(votes);
   [['Helpful', true], ['Not helpful', false]].forEach(([label, helpful]) => { const b = el('button', label);
-    b.onclick = () => post('/api/feedback', {session, id: r.id, helpful}).then(() => rate.replaceChildren(el('span', 'Thank you.', 'soft')), e => rate.append(el('span', e.message, 'soft'))); rate.append(b); });
+    b.onclick = () => post('/api/feedback', {session, id: r.id, helpful}).then(() => votes.replaceChildren(el('span', 'Thank you.', 'soft')), e => votes.append(el('span', e.message, 'soft'))); votes.append(b); });
   d.append(rate); return d;
 }
 
 async function ask(question) {
   if (busy) return;
-  busy = send.disabled = true;
+  busy = send.disabled = true; hush();
   if (!log.querySelector('.ask')) log.replaceChildren();
-  const asked = el('div', question, 'ask'), wait = el('p', 'Working on it. Numericals can take up to a minute.', 'soft');
+  const asked = el('div', question, 'ask'), wait = el('p', 'Writing on the board. This can take up to a minute.', 'soft');
   log.append(asked, wait); asked.scrollIntoView();
   const mine = session;
   try { const r = await post('/api/ask', {session, question}); if (mine === session) { wait.replaceWith(addReply(r)); asked.scrollIntoView(); } }
