@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Investment classroom</title>
-<meta name="claude:search" content="An AI classroom for BBA Semester 6 Investment and Portfolio Management. Students pick a syllabus topic, and an AI teacher explains it one idea at a time on a green blackboard, asks questions, solves numericals step by step and answers doubts. Also lists university exam circulars. An AI tutor, study chat or virtual class.">
+<meta name="claude:search" content="An AI classroom for BBA Semester 6 Investment and Portfolio Management. Students take short lessons that teach one small idea and test it at once, like a language-learning app, or pick a syllabus topic for a full class, where an AI teacher explains it one idea at a time on a green blackboard, asks questions, solves numericals step by step and answers doubts. Also lists university exam circulars. An AI tutor, quiz course or virtual class.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Kalam:wght@700&display=swap">
 <style>
@@ -41,6 +41,17 @@ form .in{display:flex;gap:10px;align-items:flex-end}
 textarea{flex:1;resize:none;max-height:34vh;background:var(--deep);border:0;border-radius:6px;padding:10px 13px;font-size:17px}
 textarea::placeholder{color:var(--dust)}
 .go{background:var(--yellow);border-color:var(--yellow);color:#22291c;font-weight:600}
+#path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+#path button{display:flex;gap:12px;align-items:center;width:100%;height:100%;text-align:left;padding:12px 14px}
+#path b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--dust);display:grid;place-items:center;font-family:Kalam,cursive}
+#path .ok b{background:var(--yellow);border-color:var(--yellow);color:#22291c}#path .next{border-color:var(--yellow)}
+#lesson{padding-block:22px;max-width:680px}.track{height:12px;border-radius:6px;background:var(--deep);overflow:hidden;margin-bottom:26px}
+.track i{display:block;height:100%;width:0;background:var(--yellow);transition:width .25s}#stage{outline:0}
+#stage .idea{font-size:21px;line-height:1.55;margin:0 0 26px}#stage .idea strong{color:var(--yellow)}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 15px}.opt.right{border-color:var(--yellow);background:var(--deep)}.opt.wrong{border-style:dashed;text-decoration:line-through}.opt:disabled{opacity:1}
+.num{display:flex;gap:10px;align-items:center;margin-bottom:14px}.num input{font:inherit;width:9em;min-height:48px;color:inherit;background:var(--deep);border:1.5px solid var(--dust);border-radius:6px;padding:8px 12px}
+.tell{background:var(--deep);border-radius:6px;padding:12px 16px;margin:16px 0}.tell strong{color:var(--yellow)}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
 @media(max-width:640px){.top{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px}}
 </style>
 </head>
@@ -49,7 +60,7 @@ textarea::placeholder{color:var(--dust)}
   <div class="in top">
     <div>
       <h1>Investment and Portfolio Management</h1>
-      <p>T.Y. BBA Semester 6, DSE-3. Pick a topic and the class begins. Your AI teacher explains one idea at a time, asks you a question, and waits for your answer.</p>
+      <p>T.Y. BBA Semester 6, DSE-3. Learn one small idea, test it at once, and move ahead. When you want more, your AI teacher takes a full class.</p>
       <p class="dim">Ask in English, ગુજરાતી or हिन्दी.</p>
     </div>
     <svg viewBox="0 0 440 270" role="img" aria-label="Blackboard sketch: total risk falls as more shares are added, but market risk remains">
@@ -58,7 +69,10 @@ textarea::placeholder{color:var(--dust)}
     </svg>
   </div>
   <div class="lower"><div class="in">
-    <h2>Choose a topic</h2>
+    <h2>Quick lessons: Unit 4</h2>
+    <p class="dim" id="done"></p>
+    <ol id="path"></ol>
+    <h2 style="margin-top:30px">Full class with the AI teacher</h2>
     <div id="units"></div>
     <h2 style="margin-top:30px">Exam circulars</h2>
     <p class="dim">From the university circulars page, as listed on 22 December 2026. Open the PDF for the rule itself, and check <a href="https://www.vnsgu.ac.in/circulars" target="_blank" rel="noopener">the university page</a> for newer ones.</p>
@@ -69,6 +83,11 @@ textarea::placeholder{color:var(--dust)}
 <main id="class" class="in" hidden>
   <div class="bar"><h2 style="margin:0">Class in progress</h2><button id="leave" type="button">New class</button></div>
   <div id="log"></div>
+</main>
+<main id="lesson" class="in" hidden>
+  <div class="bar"><h2 id="ltitle" style="margin:0"></h2><button id="lleave" type="button">Leave lesson</button></div>
+  <div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" id="track"><i></i></div>
+  <div id="stage" tabindex="-1"></div>
 </main>
 <form id="ask"><div class="in">
   <textarea id="q" rows="1" maxlength="4000" placeholder="Type a doubt or a numerical" aria-label="Your answer, doubt or numerical"></textarea>
@@ -218,11 +237,53 @@ function listen(b, board) {
 
 function after(board) { const d = el('div', '', 'after'), b = el('button', 'Listen'); b.type = 'button'; b.onclick = () => listen(b, board); d.append(b); return d; }
 function show() {
-  $('home').hidden = turns.length > 0; $('class').hidden = !turns.length; box.placeholder = turns.length ? 'Your answer or doubt' : 'Type a doubt or a numerical';
+  $('lesson').hidden = !now; $('ask').hidden = !!now; $('home').hidden = !!now || turns.length > 0; $('class').hidden = !!now || !turns.length; box.placeholder = turns.length ? 'Your answer or doubt' : 'Type a doubt or a numerical';
   log.replaceChildren();
   turns.forEach(t => { if (t.role === 'user') log.append(el('div', t.content, 'said')); else { const b = el('div', '', 'board'); draw(b, t.content); log.append(b, after(b)); } });
 }
 const WHY = {not_granted: 'The class needs your permission to use Claude. Reload the page and choose Allow.', sampling_disabled: 'Claude is not available on this account.', session_expired: 'Please sign in to Claude again, then reload the page.', refused: 'The teacher could not answer that. Please ask it in another way.', cancelled: 'Stopped.'};
+
+// Quick lessons: a few idea cards, then questions. A missed question comes back until it is right.
+const PKEY = 'investment-path-v1'; let now = null, best = {};
+try { best = JSON.parse(localStorage.getItem(PKEY)) || {}; } catch {}
+const rich = (t, c) => inline(el('p', '', c), t);
+const press = (label, fn, c = 'go') => { const b = el('button', label, c); b.type = 'button'; b.onclick = fn; return b; };
+function path() {
+  const n = D.lessons.filter(l => l.id in best).length, next = D.lessons.findIndex(l => !(l.id in best));
+  $('done').textContent = n ? `${n} of ${D.lessons.length} lessons finished.` : 'Eight short lessons. These do not use your Claude limit.';
+  $('path').replaceChildren(...D.lessons.map((l, i) => { const li = el('li'), ok = l.id in best, b = el('button', '', ok ? 'ok' : i === next ? 'next' : ''), t = el('span', l.title); b.type = 'button';
+    if (ok) t.append(el('div', `Finished, ${best[l.id]} of ${l.questions.length} right first time`, 'dim')); b.append(el('b', String(i + 1)), t); b.onclick = () => begin(l.id); li.append(b); return li; }));
+}
+function begin(id) { const l = D.lessons.find(x => x.id === id); hush(); now = {id, card: 0, queue: l.questions.map((_, i) => i), missed: []}; show(); scrollTo(0, 0); step(); }
+function leave() { now = null; path(); show(); scrollTo(0, 0); }
+function step() {
+  const l = D.lessons.find(x => x.id === now.id), s = $('stage'), total = l.cards.length + l.questions.length, gone = now.card + (l.questions.length - new Set(now.queue).size), pct = Math.round(gone / total * 100);
+  $('ltitle').textContent = l.title; $('track').firstElementChild.style.width = pct + '%'; $('track').setAttribute('aria-valuenow', pct); s.replaceChildren();
+  if (now.card < l.cards.length) { s.append(rich(l.cards[now.card], 'idea'), press(now.card === l.cards.length - 1 ? 'Test me' : 'Next', () => { now.card++; step(); })); return s.focus({preventScroll: true}); }
+  if (!now.queue.length) {
+    const right = l.questions.length - now.missed.length; best[l.id] = Math.max(best[l.id] || 0, right); try { localStorage.setItem(PKEY, JSON.stringify(best)); } catch {}
+    const nextL = D.lessons[D.lessons.indexOf(l) + 1]; s.append(rich(`Lesson finished. You got **${right} of ${l.questions.length}** right the first time.`, 'idea'));
+    const row = el('div', '', 'after'); if (nextL) row.append(press('Next: ' + nextL.title, () => begin(nextL.id))); row.append(press('Do it again', () => begin(l.id), ''), press('All lessons', leave, '')); s.append(row); return s.focus({preventScroll: true});
+  }
+  const i = now.queue[0], q = l.questions[i]; if (now.missed.includes(i)) s.append(el('p', 'Try this one again', 'dim')); s.append(rich(q.ask, 'idea'));
+  const result = (ok, answer) => {
+    now.queue.shift(); if (!ok) { now.queue.push(i); if (!now.missed.includes(i)) now.missed.push(i); }
+    const t = el('div', '', 'tell'); t.setAttribute('role', 'status'); t.append(el('strong', ok ? 'Correct.' : `Not yet. The answer is ${answer}.`), el('div', q.why));
+    const row = el('div', '', 'after'), go = press('Continue', step); row.append(go);
+    if (!ok) row.append(press('Ask the teacher to explain', () => { if (busy) return; now = null; path(); ask(`In the lesson "${l.title}" I got this wrong: ${q.ask} The answer is ${answer}. Please explain it simply with a new example.`); }, ''));
+    s.append(t, row); go.focus({preventScroll: true}); row.scrollIntoView({block: 'nearest'});
+  };
+  if (q.options) {
+    const o = q.options.map((t, k) => [t, k]); if (!/^(True|False)$/.test(o[0][0])) for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } else o.sort((a, b) => a[0] < b[0] ? 1 : -1);
+    const bs = o.map(([t, k]) => { const b = press(t, () => { bs.forEach((x, j) => { x.disabled = true; if (o[j][1] === 0) x.classList.add('right'); }); if (k) b.classList.add('wrong'); result(k === 0, `"${q.options[0]}"`); }, 'opt'); return b; }); s.append(...bs);
+  } else {
+    const f = el('div', '', 'num'), n = el('input'), b = press('Check', () => { const v = parseFloat(n.value.replace(/[,%\s]/g, '')); if (!Number.isFinite(v)) return n.focus(); n.disabled = b.disabled = true; result(Math.abs(v - q.number) < 0.006, q.number + q.unit); });
+    n.id = 'num'; n.inputMode = 'text'; n.autocomplete = 'off'; n.setAttribute('aria-label', 'Your answer in numbers'); n.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); b.click(); } };
+    f.append(n); if (q.unit) f.append(q.unit); f.append(b); s.append(f);
+  }
+  s.focus({preventScroll: true});
+}
+$('lleave').onclick = leave; path();
 
 async function ask(text) {
   if (busy || !text) return;
@@ -264,8 +325,8 @@ box.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing &&
 $('ask').onsubmit = e => { e.preventDefault(); if (busy) return ctl?.abort(); const t = box.value.trim(); if (t) { box.value = ''; grow(); ask(t); } };
 $('leave').onclick = () => { if (busy) ctl?.abort(); hush(); turns = []; keep(); show(); scrollTo(0, 0); };
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({turns, draft: box.value}));
-const start = d => { if (Array.isArray(d?.turns)) turns = d.turns; else try { turns = JSON.parse(localStorage.getItem(KEY)) || []; } catch {} if (turns.at(-1)?.role === 'user') turns.pop(); if (d?.draft) { box.value = d.draft; grow(); } show(); };
+hot?.snapshot?.(() => ({turns, draft: box.value, now}));
+const start = d => { if (Array.isArray(d?.turns)) turns = d.turns; else try { turns = JSON.parse(localStorage.getItem(KEY)) || []; } catch {} if (turns.at(-1)?.role === 'user') turns.pop(); if (d?.draft) { box.value = d.draft; grow(); } if (D.lessons.some(l => l.id === d?.now?.id)) now = d.now; show(); if (now) step(); };
 hot?.ready ? hot.ready(start) : start(hot?.data);
 }
 </script>
