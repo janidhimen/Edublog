@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Investment classroom</title>
-<meta name="claude:search" content="An AI classroom for BBA Semester 6 Investment and Portfolio Management. Students take short lessons that teach one small idea and test it at once, like a language-learning app, or pick a syllabus topic for a full class, where an AI teacher explains it one idea at a time on a green blackboard, asks questions, solves numericals step by step and answers doubts. Also lists university exam circulars. An AI tutor, quiz course or virtual class.">
+<meta name="claude:search" content="An AI classroom for BBA Semester 6 Investment and Portfolio Management. Students take short lessons that teach one small idea and test it at once, like a language-learning app, watch a short animated story class with two lively talking characters, or pick a syllabus topic for a full class, where an AI teacher explains it one idea at a time on a green blackboard, asks questions, solves numericals step by step and answers doubts. Also lists university exam circulars. An AI tutor, quiz course or virtual class.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Kalam:wght@700&display=swap">
 <style>
@@ -41,6 +41,24 @@ form .in{display:flex;gap:10px;align-items:flex-end}
 textarea{flex:1;resize:none;max-height:34vh;background:var(--deep);border:0;border-radius:6px;padding:10px 13px;font-size:17px}
 textarea::placeholder{color:var(--dust)}
 .go{background:var(--yellow);border-color:var(--yellow);color:#22291c;font-weight:600}
+.poster{display:flex;gap:18px;align-items:center;width:100%;text-align:left;background:var(--yellow);color:#22291c;border:0;padding:12px 18px;margin-bottom:30px}.poster svg{width:150px;flex:none}.poster strong{display:block;font:700 24px/1.2 Kalam,cursive}
+#story{padding-block:22px;max-width:760px}
+#show{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#86c5dd;transition:background .5s}
+#show[data-scene=rain]{background:#52687c}#show[data-scene=sun],#show[data-scene=ice]{background:#f3b14b}#show[data-scene=calm]{background:#2c3f78}#show[data-scene=class]{background:#d9a066}
+#show::after{content:"";position:absolute;inset:auto 0 0;height:15%;background:#6b7f4a}#show[data-scene=class]::after{background:#8a5226}
+.sun{position:absolute;right:42%;top:7%;width:15%;aspect-ratio:1;border-radius:50%;background:#fff0a8;transform:translateY(-190%);transition:transform .7s}[data-scene=sun] .sun,[data-scene=ice] .sun,[data-scene=umbrella] .sun{transform:none}
+[data-scene=calm] .sun{transform:none;background:#e8ecf7}
+.drops i{position:absolute;top:-12%;width:3px;height:11%;background:#cfe6f5;border-radius:3px;opacity:0}[data-scene=rain] .drops i{opacity:.8;animation:fall .7s linear infinite}
+.shop{position:absolute;bottom:13%;width:27%;transform:scale(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.left{left:22%}.right{right:22%}
+:is([data-scene=umbrella],[data-scene=rain],[data-scene=sun],[data-scene=both]) .left,:is([data-scene=ice],[data-scene=both]) .right{transform:none}
+.tag{position:absolute;top:22%;font:700 clamp(20px,5vw,34px) Kalam,cursive;color:#22291c;background:var(--chalk);border-radius:6px;padding:2px 12px}.tag:empty{display:none}.tl{left:24%}.tr{right:24%}
+.who{position:absolute;bottom:0;width:27%;z-index:1;transform-origin:bottom;transition:transform .25s}.who.t{left:1%}.who.j{right:1%}
+.who.talk{transform:scale(1.14);animation:bob .42s ease-in-out infinite alternate}.who.talk .mouth{animation:talk .19s ease-in-out infinite alternate}.who.yay{animation:hop .3s ease-out 4 alternate}
+.mouth{transform-box:fill-box;transform-origin:center}
+#says{min-height:200px;padding-top:18px;font-size:21px;line-height:1.45}#says .name{color:var(--yellow);font:700 20px Kalam,cursive}#says .opt{font-size:18px}
+@keyframes fall{to{top:104%}}@keyframes bob{to{transform:scale(1.14) translateY(-5%) rotate(1.500deg)}}@keyframes talk{to{transform:scaleY(3)}}@keyframes hop{to{transform:translateY(-22%)}}
+@media(prefers-reduced-motion:reduce){#show *{animation:none!important;transition:none}}
+@media(max-width:480px){.poster svg{width:104px}.poster strong{font-size:20px}}
 #path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
 #path button{display:flex;gap:12px;align-items:center;width:100%;height:100%;text-align:left;padding:12px 14px}
 #path b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--dust);display:grid;place-items:center;font-family:Kalam,cursive}
@@ -69,6 +87,10 @@ textarea::placeholder{color:var(--dust)}
     </svg>
   </div>
   <div class="lower"><div class="in">
+    <button id="play" type="button" class="poster">
+      <svg viewBox="0 0 150 90" aria-hidden="true"><use href="#meera" x="4" y="12" width="70" height="78"/><use href="#rohan" x="76" y="12" width="70" height="78"/></svg>
+      <span><strong>Story class: Why diversify?</strong>Maya and Raj, with sound. About 2 minutes.</span>
+    </button>
     <h2>Quick lessons: Unit 4</h2>
     <p class="dim" id="done"></p>
     <ol id="path"></ol>
@@ -83,6 +105,22 @@ textarea::placeholder{color:var(--dust)}
 <main id="class" class="in" hidden>
   <div class="bar"><h2 style="margin:0">Class in progress</h2><button id="leave" type="button">New class</button></div>
   <div id="log"></div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="meera" viewBox="0 0 120 134"><circle cx="60" cy="13" r="12" fill="#2b1a16"/><path d="M22 62C18 14 102 14 98 62L94 86H26Z" fill="#2b1a16"/><path d="M14 134C16 104 38 96 60 96S104 104 106 134Z" fill="#d8436b"/><path d="M36 99C58 118 76 122 100 116L104 126C70 132 46 122 28 104Z" fill="#f7d774"/><path d="M50 84H70V100Q60 108 50 100Z" fill="#a9683f"/><ellipse cx="60" cy="58" rx="29" ry="33" fill="#bf7c4f"/><path d="M31 52C34 28 54 26 60 30C68 26 88 30 89 52C80 46 68 42 60 34C52 42 40 46 31 52Z" fill="#2b1a16"/><circle cx="60" cy="42" r="2.6" fill="#c2203f"/><g class="eyes" fill="#241611"><circle cx="49" cy="57" r="3.6"/><circle cx="71" cy="57" r="3.6"/></g><path d="M42 48Q49 44 55 48M65 48Q71 44 78 48" stroke="#2b1a16" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="60" cy="75" rx="9" ry="3" fill="#6d1424"/></symbol>
+  <symbol id="rohan" viewBox="0 0 120 134"><path d="M14 134C16 106 38 97 60 97S104 106 106 134Z" fill="#2f7fd1"/><path d="M52 98L60 112L68 98Z" fill="#fff"/><path d="M50 84H70V100Q60 108 50 100Z" fill="#8f5733"/><ellipse cx="60" cy="58" rx="30" ry="33" fill="#a86a40"/><path d="M28 54C24 20 44 10 58 16C70 4 100 18 92 54C88 42 82 36 74 36C62 40 44 34 36 38C32 42 30 48 28 54Z" fill="#17110f"/><g class="eyes" fill="#1c120e"><circle cx="49" cy="58" r="3.6"/><circle cx="71" cy="58" r="3.6"/></g><g fill="none" stroke="#f4f3ec" stroke-width="2.4"><circle cx="49" cy="58" r="9.5"/><circle cx="71" cy="58" r="9.5"/><path d="M58.500 57H61.500"/></g><ellipse class="mouth" cx="60" cy="77" rx="9" ry="3" fill="#5d1420"/></symbol>
+</svg>
+<main id="story" class="in" hidden>
+  <div class="bar"><h2 style="margin:0">Why diversify?</h2><button id="sleave" type="button">Leave</button></div>
+  <div id="show" data-scene="class">
+    <div class="sky" aria-hidden="true"><i class="sun"></i><div class="drops"></div>
+      <svg class="shop left" viewBox="0 0 120 100"><path d="M10 38H110V100H10Z" fill="#e9dcc0"/><path d="M4 38L16 14H104L116 38Z" fill="#7a4bb0"/><path d="M60 50C40 50 32 64 32 70H88C88 64 80 50 60 50Z" fill="#d8436b"/><path d="M60 50V88Q60 94 54 92" stroke="#2b1a16" stroke-width="3" fill="none"/></svg>
+      <svg class="shop right" viewBox="0 0 120 100"><path d="M10 38H110V100H10Z" fill="#fbeff2"/><path d="M4 38L16 14H104L116 38Z" fill="#e8702a"/><path d="M46 66H74L60 96Z" fill="#c98a45"/><circle cx="52" cy="60" r="10" fill="#f59ab5"/><circle cx="68" cy="60" r="10" fill="#8ed3b0"/><circle cx="60" cy="50" r="10" fill="#fff3c9"/></svg>
+      <b class="tag tl"></b><b class="tag tr"></b></div>
+    <svg class="who t" viewBox="0 0 120 134" aria-hidden="true"></svg><svg class="who j" viewBox="0 0 120 134" aria-hidden="true"></svg>
+  </div>
+  <div id="says" aria-live="polite"></div>
+  <p class="dim">AI-made voices and invented characters. The numbers are made up for teaching.</p>
 </main>
 <main id="lesson" class="in" hidden>
   <div class="bar"><h2 id="ltitle" style="margin:0"></h2><button id="lleave" type="button">Leave lesson</button></div>
@@ -254,14 +292,14 @@ function listen(b, board) {
 
 function after(board) { const d = el('div', '', 'after'), b = el('button', 'Listen'); b.type = 'button'; b.onclick = () => listen(b, board); d.append(b); return d; }
 function show() {
-  $('lesson').hidden = !now; $('ask').hidden = !!now; $('home').hidden = !!now || turns.length > 0; $('class').hidden = !!now || !turns.length; box.placeholder = turns.length ? 'Your answer or doubt' : 'Type a doubt or a numerical';
+  $('story').hidden = !tale; $('lesson').hidden = !now || !!tale; $('ask').hidden = !!now || !!tale; $('home').hidden = !!now || !!tale || turns.length > 0; $('class').hidden = !!now || !!tale || !turns.length; box.placeholder = turns.length ? 'Your answer or doubt' : 'Type a doubt or a numerical';
   log.replaceChildren();
   turns.forEach(t => { if (t.role === 'user') log.append(el('div', t.content, 'said')); else { const b = el('div', '', 'board'); draw(b, t.content); log.append(b, after(b)); } });
 }
 const WHY = {not_granted: 'The class needs your permission to use Claude. Reload the page and choose Allow.', sampling_disabled: 'Claude is not available on this account.', session_expired: 'Please sign in to Claude again, then reload the page.', refused: 'The teacher could not answer that. Please ask it in another way.', cancelled: 'Stopped.'};
 
 // Quick lessons: a few idea cards, then questions. A missed question comes back until it is right.
-const PKEY = 'investment-path-v1'; let now = null, best = {};
+const PKEY = 'investment-path-v1'; let now = null, tale = null, best = {};
 try { best = JSON.parse(localStorage.getItem(PKEY)) || {}; } catch {}
 const rich = (t, c) => inline(el('p', '', c), t);
 const press = (label, fn, c = 'go') => { const b = el('button', label, c); b.type = 'button'; b.onclick = fn; return b; };
@@ -302,6 +340,47 @@ function step() {
   s.focus({preventScroll: true});
 }
 $('lleave').onclick = leave; path();
+
+// Story class: recorded clips from audio/, simple characters, and questions the student must answer to go on.
+const SHOW = $('show'), says = $('says'), voiceOut = new Audio(), T = D.story, actor = {t: SHOW.querySelector('.who.t'), j: SHOW.querySelector('.who.j')}, NAME = {t: 'Maya', j: 'Raj'};
+actor.t.innerHTML = document.getElementById('meera').innerHTML; actor.j.innerHTML = document.getElementById('rohan').innerHTML; // fixed drawings from this page
+for (let i = 0; i < 26; i++) { const d = el('i'); d.style.left = (i * 3.9 + 1) + '%'; d.style.animationDelay = -(i * 37 % 70) / 100 + 's'; SHOW.querySelector('.drops').append(d); }
+const TAGS = {s06: ['+30%', ''], s08: ['-10%', ''], s10: ['', '+30%'], s12: ['₹5,000', '₹5,000'], s13: ['+30%', '-10%'], s14: ['+30%', '-10%']};
+let ac = null; // short sounds made in the browser
+function sound(kind) {
+  if (!ac) return; const t = ac.currentTime, out = ac.createGain(); out.connect(ac.destination);
+  if (kind === 'rain') { const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800; out.gain.setValueAtTime(.05, t); out.gain.linearRampToValueAtTime(0, t + 3); n.buffer = b; n.connect(f).connect(out); return n.start(); }
+  out.gain.value = .09; ({right: [523, 659, 784, 1047], wrong: [330, 247], pop: [620]})[kind].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), s = t + i * .1; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(1, s); g.gain.exponentialRampToValueAtTime(.001, s + .28); o.connect(g).connect(out); o.start(s); o.stop(s + .3); });
+}
+function quiet() { voiceOut.onended = voiceOut.onerror = voiceOut.onplaying = null; voiceOut.pause(); Object.values(actor).forEach(a => a.classList.remove('talk', 'yay')); }
+function speakClip(line, then) {
+  quiet(); const run = tale; let over = false; const done = () => { if (over) return; over = true; if (run && run === tale) { quiet(); then(); } };
+  const stuck = () => { if (over || run !== tale) return; over = true; quiet(); says.append(el('p', 'The sound did not play. Read the line, then continue.', 'dim'), press('Continue', then)); };
+  voiceOut.onplaying = () => actor[line.who].classList.add('talk'); voiceOut.onended = done; voiceOut.onerror = stuck;
+  voiceOut.src = 'audio/' + line.id + '.mp3'; voiceOut.play().catch(e => { if (e?.name !== 'AbortError') stuck(); });
+}
+const line = l => says.replaceChildren(el('div', NAME[l.who], 'name'), el('div', l.text));
+function tell() {
+  const s = T.steps[tale.i];
+  if (!s) { quiet(); const row = el('div', '', 'after'); row.append(press('Take the quick test', () => { closeTale(); begin('diversify'); now.card = D.lessons.find(l => l.id === 'diversify').cards.length; step(); }), press('Watch again', () => { tale = {i: 0}; tell(); }, ''), press('All lessons', closeTale, '')); return says.replaceChildren(el('p', 'Class over. Can you score full marks?'), row); }
+  if (s.ask) {
+    quiet(); sound('pop'); const o = s.options.map((t, k) => [t, k]); for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; }
+    const box = el('div'), foot = el('div'); foot.setAttribute('role', 'status');
+    const bs = o.map(([t, k]) => { const b = press(t, () => {
+      const r = T.react.filter(x => x.id[0] === (k ? 'w' : 'r')), pick = r[(tale.n = (tale.n || 0) + 1) % r.length];
+      if (k) { b.disabled = true; b.classList.add('wrong'); sound('wrong'); foot.replaceChildren(el('p', NAME[pick.who] + ': ' + pick.text)); return speakClip(pick, () => {}); }
+      bs.forEach(x => { x.disabled = true; }); b.classList.add('right'); sound('right'); const w = el('div', '', 'tell'); w.append(el('strong', pick.text), el('div', s.why)); foot.replaceChildren(w, press('Continue', () => { tale.i++; tell(); })); foot.scrollIntoView({block: 'nearest'}); speakClip(pick, () => {}); actor.t.classList.add('yay'); actor.j.classList.add('yay');
+    }, 'opt'); return b; });
+    box.append(...bs); return says.replaceChildren(el('p', s.ask), box, foot);
+  }
+  const before = SHOW.dataset.scene; SHOW.dataset.scene = s.scene; if (s.scene === 'rain' && before !== 'rain') sound('rain');
+  const [l, r] = TAGS[s.id] || ['', '']; SHOW.querySelector('.tl').textContent = l; SHOW.querySelector('.tr').textContent = r;
+  line(s); speakClip(s, () => { tale.i++; tell(); });
+  const row = el('div', '', 'after'); row.append(press('Skip', () => { tale.i++; tell(); }, ''), press('Hear again', tell, '')); says.append(row);
+}
+function closeTale() { quiet(); tale = null; path(); show(); scrollTo(0, 0); }
+$('play').onclick = () => { hush(); try { ac ||= new AudioContext(); ac.resume(); } catch {} tale = {i: 0}; show(); scrollTo(0, 0); tell(); };
+$('sleave').onclick = closeTale;
 
 async function ask(text) {
   if (busy || !text) return;
