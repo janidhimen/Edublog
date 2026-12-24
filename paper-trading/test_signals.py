@@ -24,3 +24,12 @@ def test_charges(): assert .00080 < charges(slip=0) < .00086
 
 def test_rsi_textbook():
     c = pd.Series([1.] * 20 + [2.]); d = c.diff(); assert wilder(d.clip(lower=0), 14).iloc[-1] > 0
+
+
+def test_15min_no_peeking_and_breakout():
+    import patterns15 as p15
+    b = p15.to15(fake()); f = p15.candles(b, technicals(b, (1, 2, 4), 24))
+    for cut in (130, 171, 222):
+        g = p15.candles(b.iloc[:cut + 1], technicals(b.iloc[:cut + 1], (1, 2, 4), 24)); np.testing.assert_array_equal(g[p15.PAT].iloc[-1], f[p15.PAT].iloc[cut])
+    assert (f.orb != 0).groupby(f.day).sum().max() == 1 and (f.orb[f.bar == 0] == 0).all()
+    i = 4 * 25 + 10; assert np.isclose(f.yeod[i], (b.open[4 * 25 + 24] / b.open[i + 1] - 1) * 1e4)

@@ -9,7 +9,7 @@ def wilder(x, n): return x.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
 def ema(x, n): return x.ewm(span=n, adjust=False, min_periods=n).mean()
 
 
-def technicals(b):
+def technicals(b, holds=(1, 3, 6, 12), last=72):
     b = b.sort_values(['day', 'bar']).reset_index(drop=True); c, h, l, o = (b[k].astype('float64') for k in ('close', 'high', 'low', 'open')); v = b.volume
     d = c.diff(); f = pd.DataFrame({'day': b.day, 'bar': b.bar})
     up, dn = wilder(d.clip(lower=0), 14), wilder(-d.clip(upper=0), 14); f['rsi'] = 100 - 100 / (1 + up / dn.replace(0, np.nan))
@@ -29,9 +29,9 @@ def technicals(b):
     pc = b.groupby('day').close.last().shift(); f['gap'] = (op / b.day.map(pc).astype('float64') - 1) * 1e4
     dh, dlw = g.high.cummax(), g.low.cummin(); f['range_pos'] = (c - dlw) / (dh - dlw).replace(0, np.nan)
     f['close'] = c; f['next_open'] = o.shift(-1).where(b.day.shift(-1) == b.day); f['next_first_close'] = b.first_close.shift(-1).where(b.day.shift(-1) == b.day)
-    # Trade result: in at the next bar's opening price, out at the opening price k bars later (never past 15:15 = bar 72)
-    for k in (1, 3, 6, 12):
-        out = o.shift(-1 - k).where((b.day.shift(-1 - k) == b.day) & (b.bar.shift(-1 - k) == b.bar + 1 + k) & (b.bar + 1 + k <= 72)); f[f'y{k}'] = (out / f.next_open - 1) * 1e4
+    # Trade result: in at the next bar's opening price, out at the opening price k bars later (never past 15:15 = bar `last`)
+    for k in holds:
+        out = o.shift(-1 - k).where((b.day.shift(-1 - k) == b.day) & (b.bar.shift(-1 - k) == b.bar + 1 + k) & (b.bar + 1 + k <= last)); f[f'y{k}'] = (out / f.next_open - 1) * 1e4
     f['y1m'] = (f.next_first_close / c - 1) * 1e4
     f.loc[f.gap.abs() > 2500, ['gap']] = np.nan
     return f

@@ -14,3 +14,16 @@ See `PLAN.md` for the rules fixed in advance and the `results_*.json` files for 
 Run: `prepare.py` (minutes to 5-minute bars), `study.py build`, `study.py dev`, `final_test.py`. Tests: `pytest`. Prices are not stored here.
 
 Limits: NSE only, no BSE; companies are ones that are large today; charges and 0.02% slippage a side are estimates; short sales are assumed always possible.
+
+## 15-minute candles and chart patterns
+
+Engulfing, hammer/shooting star, morning/evening star, inside bar, three soldiers/crows, 15-minute opening range breakout and the indicator rules: **every one lost after charges**, at every holding time, in both company groups (`patterns15.py`).
+
+| Chosen model setting, Jan 2024 to 8 Apr 2026 | Group A (same 50 companies) | Group B (45 unused companies) |
+|---|---|---|
+| Trades | 246 | 243 |
+| Profit after charges on Rs 10,00,000 | Rs -453 | Rs +45,363 |
+| Without the best 5 days | Rs -64,377 | Rs -32,533 |
+| t-value | -0.01 | 0.90 |
+
+It failed the rule fixed in `PLAN.md`: both groups had to make a profit, also without the best 5 days.

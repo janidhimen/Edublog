@@ -16,3 +16,14 @@
 - **Setting:** 60-minute holding time, model learned on 2015-2020, trade only when the predicted move is above 0.2428% (the strongest 0.1% of signals in 2021-2023). Chosen from six settings because it had the highest t-value (1.59).
 - **Account:** Rs 10,00,000, Rs 1,00,000 a trade, at most 10 open trades, one per share.
 - **Pass:** profit after charges on 2024-2026, and still a profit without its best 5 days. The other settings and the textbook rules are reported for information only and cannot replace it.
+
+# Second study: 15-minute candles and patterns (written before its results)
+
+- Same periods, charges, timing and account. Same 50 shares (group A) for learning and choosing.
+- Adds candlestick patterns and the 15-minute opening range breakout (first close beyond the first candle's high or low, held to 15:15).
+- Holding times: 15, 30, 60 minutes and until 15:15.
+- Choose the one setting with the highest t-value of after-charge account profit on 2021-2023, group A.
+- 2024-2026 was already opened once for the 5-minute study, so group A there is a second look. The cleaner check is **group B**: other companies in the data set with prices since 2017, never used so far. Days are the same, so it is fresher but not fully independent.
+- **Pass:** profit after charges on 2024-2026 in both A and B, still a profit without the best 5 days, and t above 2 in at least one.
+
+**Chosen before the final check:** model, strongest 0.1% of signals, held 60 minutes (2021-2023: Rs +80,022, t = 1.63, but only Rs 420 without its best 5 days).
