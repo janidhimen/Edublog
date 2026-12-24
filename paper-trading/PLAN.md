@@ -27,3 +27,12 @@
 - **Pass:** profit after charges on 2024-2026 in both A and B, still a profit without the best 5 days, and t above 2 in at least one.
 
 **Chosen before the final check:** model, strongest 0.1% of signals, held 60 minutes (2021-2023: Rs +80,022, t = 1.63, but only Rs 420 without its best 5 days).
+
+# Third study: 30- and 60-minute candles (written before its results)
+
+- Same as the 15-minute study: same patterns, charges, account, groups A and B, and periods. Trades are closed by 15:15 the same day.
+- Holding times: 1 candle, 2 candles (30-minute candles also 4), and until 15:15. "Opening range" is the first 30 or 60 minutes.
+- For each candle size, choose the one setting with the highest t-value on 2021-2023, group A, then check it on 2024-2026.
+- **Pass:** as before, but t must be above 2.5 in at least one group, because 2024-2026 has now been looked at several times.
+
+**Chosen before the final check:** 30-minute candles: model, strongest 1%, held to 15:15 (t = 1.20). 60-minute candles: model, strongest 0.1%, held 1 candle (t = 0.84).

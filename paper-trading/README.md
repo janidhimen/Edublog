@@ -27,3 +27,15 @@ Engulfing, hammer/shooting star, morning/evening star, inside bar, three soldier
 | t-value | -0.01 | 0.90 |
 
 It failed the rule fixed in `PLAN.md`: both groups had to make a profit, also without the best 5 days.
+
+## 30- and 60-minute candles
+
+All 154 pattern and indicator results (11 rules, every holding time, both groups) lost after charges in 2024-2026.
+
+| Chosen model setting, Jan 2024 to 8 Apr 2026 | 30 min: strongest 1%, held to 15:15 | 60 min: strongest 0.1%, held 1 candle |
+|---|---|---|
+| Group A: trades, profit, t | 773, Rs +63,359, 0.86 | 51, Rs +34,879, 0.78 |
+| Group B: trades, profit, t | 905, Rs +8,232, 0.10 | 76, Rs +47,677, 0.92 |
+| Without best 5 days, A / B | Rs -38,079 / -77,217 | Rs -12,535 / -20,232 |
+
+Both failed the fixed rule: the profits depend on a few days and are too small to tell from luck.

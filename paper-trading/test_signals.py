@@ -33,3 +33,12 @@ def test_15min_no_peeking_and_breakout():
         g = p15.candles(b.iloc[:cut + 1], technicals(b.iloc[:cut + 1], (1, 2, 4), 24)); np.testing.assert_array_equal(g[p15.PAT].iloc[-1], f[p15.PAT].iloc[cut])
     assert (f.orb != 0).groupby(f.day).sum().max() == 1 and (f.orb[f.bar == 0] == 0).all()
     i = 4 * 25 + 10; assert np.isclose(f.yeod[i], (b.open[4 * 25 + 24] / b.open[i + 1] - 1) * 1e4)
+
+
+def test_longer_candles():
+    import patterns15 as p15
+    b = fake()
+    for size, last in ((30, 12), (60, 6)):
+        q = p15.to15(b, size); d = b[b.day == b.day.iloc[-1]]; e = q[q.day == b.day.iloc[-1]]; n = size // 5
+        assert e.bar.max() == last and np.isclose(e.open.iloc[1], d.open.iloc[n]) and np.isclose(e.close.iloc[0], d.close.iloc[n - 1]) and np.isclose(e.high.iloc[0], d.high.iloc[:n].max())
+        assert np.isclose(e.open.iloc[last], d.open.iloc[72])  # the exit price is the 15:15 opening price

@@ -1,15 +1,16 @@
-"""python patterns15.py build|dev|test BARS_FOLDER WORK_FOLDER   15-minute candles, chart patterns and a model."""
+"""python patterns15.py build|dev|test BARS_FOLDER WORK_FOLDER [15|30|60]   Candles of that many minutes, chart patterns and a model."""
 import sys, json, pathlib, numpy as np, pandas as pd, lightgbm as lgb
 from concurrent.futures import ProcessPoolExecutor
 from signals import *
 from study import score, rules
 import account
-HOLD = [1, 2, 4, 'eod']; LAST = 24; GROUP_A = None
+SIZE = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4].isdigit() else 15
+HOLD = {15: [1, 2, 4, 'eod'], 30: [1, 2, 4, 'eod'], 60: [1, 2, 'eod']}[SIZE]; LAST = 360 // SIZE  # LAST = the candle that opens at 15:15
 PAT = ['bull_engulf', 'bear_engulf', 'hammer', 'shooting_star', 'doji', 'morning_star', 'evening_star', 'inside_up', 'inside_down', 'three_up', 'three_down', 'orb']
 
 
-def to15(b):
-    b = b.assign(q=b.bar // 3)
+def to15(b, size=None):
+    b = b.assign(q=b.bar // ((size or SIZE) // 5))
     return b.groupby(['day', 'q']).agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last'), volume=('volume', 'sum'), first_close=('first_close', 'first')).reset_index().rename(columns={'q': 'bar'})
 
 
@@ -36,7 +37,7 @@ def candles(b, f):
 
 def one(f):
     b = to15(pd.read_parquet(f)).sort_values(['day', 'bar']).reset_index(drop=True)
-    return candles(b, technicals(b, (1, 2, 4), LAST)).assign(name=f.stem)
+    return candles(b, technicals(b, tuple(h for h in HOLD if h != 'eod'), LAST)).assign(name=f.stem)
 
 
 def build(bars, work):
@@ -46,11 +47,11 @@ def build(bars, work):
         if pd.read_parquet(f, columns=['day']).day.min() < pd.Timestamp('2017-02-01'): B.append(f.stem)
     for tag, names in (('A', A), ('B', B)):
         with ProcessPoolExecutor(4) as ex: p = pd.concat(list(ex.map(one, [bars / f'{n}.parquet' for n in names])), ignore_index=True)
-        p['name'] = p.name.astype('category'); p = add_market(p); p.to_parquet(work / f'p15{tag}.parquet'); print(tag, len(names), len(p), ' '.join(names))
+        p['name'] = p.name.astype('category'); p = add_market(p); p.to_parquet(work / f'p{SIZE}{tag}.parquet'); print(tag, len(names), len(p), ' '.join(names))
 
 
 def load(work, tag, a, b):
-    p = pd.read_parquet(work / f'p15{tag}.parquet', filters=[('day', '>=', pd.Timestamp(f'{a}-01-01')), ('day', '<', pd.Timestamp(f'{b + 1}-01-01'))]); return p[p.bar <= 22]
+    p = pd.read_parquet(work / f'p{SIZE}{tag}.parquet', filters=[('day', '>=', pd.Timestamp(f'{a}-01-01')), ('day', '<', pd.Timestamp(f'{b + 1}-01-01'))]); return p[p.bar <= LAST - 2]
 
 
 def sides(p):
@@ -79,27 +80,27 @@ def dev(work):
     for n, s in sides(va).items():
         for h in HOLD: rows.append(dict(kind=n, hold=h, cut=.5, all=score(va.day, s, va[f'y{h}'].to_numpy()), acct=acct(va, s, .5, h, days)))
     for h in HOLD:
-        k = tr[f'y{h}'].notna(); m = lgb.train(dict(objective='l2', learning_rate=.04, num_leaves=31, min_data_in_leaf=2000, feature_fraction=.7, bagging_fraction=.7, bagging_freq=1, lambda_l2=10, num_threads=4, seed=1, verbose=-1), lgb.Dataset(tr.loc[k, X], tr.loc[k, f'y{h}'].clip(-150, 150)), 200); m.save_model(str(work / f'm15_{h}.txt'))
+        k = tr[f'y{h}'].notna(); m = lgb.train(dict(objective='l2', learning_rate=.04, num_leaves=31, min_data_in_leaf=2000, feature_fraction=.7, bagging_fraction=.7, bagging_freq=1, lambda_l2=10, num_threads=4, seed=1, verbose=-1), lgb.Dataset(tr.loc[k, X], tr.loc[k, f'y{h}'].clip(-150, 150)), 200); m.save_model(str(work / f'm{SIZE}_{h}.txt'))
         q = m.predict(va[X]); r = va[f'y{h}'].to_numpy(); ok = np.isfinite(r) & (r != 0)
         for pct in (1, .1): c = float(np.quantile(np.abs(q[ok]), 1 - pct / 100)); rows.append(dict(kind=f'Model, strongest {pct}%', hold=h, cut=c, right_direction=round(float((np.sign(q[ok]) == np.sign(r[ok])).mean() * 100), 2), all=score(va.day, np.where(q > c, 1, np.where(q < -c, -1, 0)), r), acct=acct(va, q, c, h, days)))
-    best = max((r for r in rows if r['acct']), key=lambda r: r['acct']['t']); (work / 'dev15.json').write_text(json.dumps(dict(best=best, rows=rows), indent=1))
+    best = max((r for r in rows if r['acct']), key=lambda r: r['acct']['t']); (work / f'dev{SIZE}.json').write_text(json.dumps(dict(best=best, rows=rows), indent=1))
     for r in rows: print(r['kind'], r['hold'], r.get('right_direction', ''), {k: r['all'][k] for k in ('trades', 'right', 'before', 'after', 't_before')} if r['all'] else None, {k: r['acct'][k] for k in ('profit', 't', 'by_year')} if r['acct'] else None)
     print('CHOSEN', best['kind'], best['hold'], best['cut'], best['acct'])
 
 
 def test(work):
-    assert not (work / 'final15.json').exists(), 'Already run.'; dv = json.loads((work / 'dev15.json').read_text()); out = {}
+    assert not (work / f'final{SIZE}.json').exists(), 'Already run.'; dv = json.loads((work / f'dev{SIZE}.json').read_text()); out = {}
     for tag in 'AB':
         p = load(work, tag, 2024, 2026); days = pd.DatetimeIndex(sorted(p.day.unique())); S = sides(p); o = {}
         for r in dv['rows']:
-            h = r['hold']; s = S[r['kind']] if r['kind'] in S else lgb.Booster(model_file=str(work / f'm15_{h}.txt')).predict(p[FEATURES + PAT], num_threads=4); sd = np.where(s > r['cut'], 1, np.where(s < -r['cut'], -1, 0))
+            h = r['hold']; s = S[r['kind']] if r['kind'] in S else lgb.Booster(model_file=str(work / f'm{SIZE}_{h}.txt')).predict(p[FEATURES + PAT], num_threads=4); sd = np.where(s > r['cut'], 1, np.where(s < -r['cut'], -1, 0))
             o[f"{r['kind']} | {h}"] = dict(all=score(p.day, sd, p[f'y{h}'].to_numpy()), acct=acct(p, s, r['cut'], h, days))
         out[tag] = o
-    b = dv['best']; out['chosen'] = f"{b['kind']} | {b['hold']}"; (work / 'final15.json').write_text(json.dumps(out, indent=1))
+    b = dv['best']; out['chosen'] = f"{b['kind']} | {b['hold']}"; (work / f'final{SIZE}.json').write_text(json.dumps(out, indent=1))
     for tag in 'AB':
         print(tag, 'CHOSEN', out['chosen'], out[tag][out['chosen']]); z = {k: v for k, v in out[tag].items() if v['acct']}
         for k, v in z.items(): print(' ', k, v['all'] and (v['all']['trades'], v['all']['right'], v['all']['before'], v['all']['after']), v['acct']['profit'], v['acct']['t'])
 
 
 if __name__ == '__main__':
-    st, *a = sys.argv[1:]; a = [pathlib.Path(x) for x in a]; build(*a) if st == 'build' else globals()[st](a[1])
+    st, *a = sys.argv[1:]; a = [pathlib.Path(x) for x in a[:2]]; build(*a) if st == 'build' else globals()[st](a[1])
