@@ -36,3 +36,14 @@
 - **Pass:** as before, but t must be above 2.5 in at least one group, because 2024-2026 has now been looked at several times.
 
 **Chosen before the final check:** 30-minute candles: model, strongest 1%, held to 15:15 (t = 1.20). 60-minute candles: model, strongest 0.1%, held 1 candle (t = 0.84).
+
+# Fourth study: more data, 60-minute candles (written before its results)
+
+- **New source:** `xxparthparekhxx/indian-stock-market-minute-data` (Upstox prices, 3 Jan 2022 to 13 Nov 2026).
+- **Group C:** up to 300 companies never used so far, with the highest traded value in Jan-Mar 2022 (at least Rs 20 crore a day), so later success plays no part in the choice.
+- **Never-seen days:** 9 Apr to 13 Nov 2026, for groups A, B and C.
+- **Test 1, main:** the 60-minute model and setting already fixed in the third study, with nothing re-learned, on (a) group C, 2022-2026 and (b) A, B and C on the never-seen days. The fixed 30-minute setting is reported too.
+- **Test 2, learning from more data:** the same 60-minute model learned again on A and B 2015-2022 plus C 2022; cut-offs for the strongest 0.1% and 1% from 2023; held 1 candle; tested on 2024 to Nov 2026 and on the never-seen days.
+- Rules and patterns on 60-minute candles are repeated on group C.
+- Costs as before (0.12%); a harder case uses 0.05% slippage each side, as group C shares are smaller.
+- **Pass (60 minutes):** after charges, group C 2022-2026 shows a profit, still a profit without its best 5 days, and t above 2; and the never-seen days also show a profit.

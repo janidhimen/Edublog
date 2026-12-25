@@ -39,3 +39,15 @@ All 154 pattern and indicator results (11 rules, every holding time, both groups
 | Without best 5 days, A / B | Rs -38,079 / -77,217 | Rs -12,535 / -20,232 |
 
 Both failed the fixed rule: the profits depend on a few days and are too small to tell from luck.
+
+## More data: 291 new companies and never-seen days (60-minute candles)
+
+The fixed 60-minute setting, unchanged:
+
+| | 291 new companies, Jan 2022 to 13 Nov 2026 | Never-seen days, 9 Apr to 13 Nov 2026, all 386 companies |
+|---|---|---|
+| Trades | 1,221 | 104 |
+| Profit after charges on Rs 10,00,000 | Rs -1,27,895 | Rs -12,942 |
+| t-value | -1.84 | -1.37 |
+
+Failed. Learning again from more data also lost (Rs -8,211 and Rs -3,51,812 for the strongest 0.1% and 1%, 2024 to Nov 2026). All 33 rule and pattern results on the new companies lost after charges. The earlier small profits were not repeated.

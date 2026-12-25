@@ -1,0 +1,394 @@
+{
+ "T1 C 2022-2026": {
+  "trades": 1221,
+  "days_traded": 231,
+  "of_days": 1200,
+  "winners": 42.5,
+  "per_trade_before": 1.8,
+  "per_trade_after": -10.5,
+  "profit": -127895,
+  "per_year_pct": -2.64,
+  "worst_fall_pct": -15.6,
+  "t": -1.84,
+  "profit_without_best_5_days": -184124,
+  "by_year": {
+   "2022": -50803,
+   "2023": 868,
+   "2024": -55435,
+   "2025": -3466,
+   "2026": -19060
+  },
+  "direction_right_%": 52.11,
+  "all_signals": [
+   2515,
+   5.6
+  ]
+ },
+ "T1 C 2022-2026, harder costs": {
+  "trades": 1221,
+  "days_traded": 231,
+  "of_days": 1200,
+  "winners": 40.5,
+  "per_trade_before": 1.8,
+  "per_trade_after": -16.5,
+  "profit": -201155,
+  "per_year_pct": -4.16,
+  "worst_fall_pct": -22.3,
+  "t": -2.82,
+  "profit_without_best_5_days": -252644,
+  "by_year": {
+   "2022": -75823,
+   "2023": -5192,
+   "2024": -71215,
+   "2025": -16306,
+   "2026": -32620
+  },
+  "direction_right_%": 52.11,
+  "all_signals": [
+   2515,
+   5.6
+  ]
+ },
+ "T1 new days C": {
+  "trades": 96,
+  "days_traded": 26,
+  "of_days": 149,
+  "winners": 40.6,
+  "per_trade_before": -2.9,
+  "per_trade_after": -15.1,
+  "profit": -14519,
+  "per_year_pct": -2.42,
+  "worst_fall_pct": -1.6,
+  "t": -1.58,
+  "profit_without_best_5_days": -23220,
+  "by_year": {
+   "2026": -14519
+  },
+  "direction_right_%": 52.17,
+  "all_signals": [
+   109,
+   -2.1
+  ]
+ },
+ "T1 new days A+B+C": {
+  "trades": 104,
+  "days_traded": 28,
+  "of_days": 149,
+  "winners": 42.3,
+  "per_trade_before": -0.2,
+  "per_trade_after": -12.4,
+  "profit": -12942,
+  "per_year_pct": -2.15,
+  "worst_fall_pct": -1.4,
+  "t": -1.37,
+  "profit_without_best_5_days": -22892,
+  "by_year": {
+   "2026": -12942
+  },
+  "direction_right_%": 52.0,
+  "all_signals": [
+   117,
+   0.2
+  ]
+ },
+ "rules C": {
+  "Engulfing | 1": {
+   "trades": 63372,
+   "right": 48.1,
+   "before": 1.03,
+   "after": -11.23,
+   "t_before": 1.0
+  },
+  "Engulfing | 2": {
+   "trades": 47768,
+   "right": 49.3,
+   "before": 2.32,
+   "after": -9.95,
+   "t_before": 1.7
+  },
+  "Engulfing | eod": {
+   "trades": 63372,
+   "right": 48.9,
+   "before": 1.83,
+   "after": -10.44,
+   "t_before": 1.2
+  },
+  "Hammer / shooting star | 1": {
+   "trades": 82687,
+   "right": 47.9,
+   "before": -0.59,
+   "after": -12.86,
+   "t_before": -1.4
+  },
+  "Hammer / shooting star | 2": {
+   "trades": 65516,
+   "right": 49.0,
+   "before": -1.03,
+   "after": -13.3,
+   "t_before": -1.1
+  },
+  "Hammer / shooting star | eod": {
+   "trades": 82687,
+   "right": 48.6,
+   "before": -1.9,
+   "after": -14.17,
+   "t_before": -2.0
+  },
+  "Morning / evening star | 1": {
+   "trades": 28531,
+   "right": 47.8,
+   "before": 1.02,
+   "after": -11.24,
+   "t_before": 1.5
+  },
+  "Morning / evening star | 2": {
+   "trades": 20140,
+   "right": 49.2,
+   "before": 2.16,
+   "after": -10.11,
+   "t_before": 1.6
+  },
+  "Morning / evening star | eod": {
+   "trades": 28531,
+   "right": 48.4,
+   "before": 1.18,
+   "after": -11.09,
+   "t_before": 2.2
+  },
+  "Inside bar breakout | 1": {
+   "trades": 60629,
+   "right": 48.5,
+   "before": 1.5,
+   "after": -10.77,
+   "t_before": 2.0
+  },
+  "Inside bar breakout | 2": {
+   "trades": 42593,
+   "right": 49.8,
+   "before": 3.41,
+   "after": -8.86,
+   "t_before": 2.7
+  },
+  "Inside bar breakout | eod": {
+   "trades": 60629,
+   "right": 49.7,
+   "before": 3.56,
+   "after": -8.71,
+   "t_before": 3.3
+  },
+  "Three soldiers / crows | 1": {
+   "trades": 18358,
+   "right": 49.9,
+   "before": 1.43,
+   "after": -10.83,
+   "t_before": -2.5
+  },
+  "Three soldiers / crows | 2": {
+   "trades": 12514,
+   "right": 51.3,
+   "before": 5.89,
+   "after": -6.38,
+   "t_before": 1.0
+  },
+  "Three soldiers / crows | eod": {
+   "trades": 18358,
+   "right": 52.1,
+   "before": 7.04,
+   "after": -5.23,
+   "t_before": 0.5
+  },
+  "Opening range breakout | 1": {
+   "trades": 202532,
+   "right": 48.7,
+   "before": 1.5,
+   "after": -10.77,
+   "t_before": 1.7
+  },
+  "Opening range breakout | 2": {
+   "trades": 176092,
+   "right": 49.7,
+   "before": 2.32,
+   "after": -9.95,
+   "t_before": 1.4
+  },
+  "Opening range breakout | eod": {
+   "trades": 202532,
+   "right": 50.6,
+   "before": 5.17,
+   "after": -7.1,
+   "t_before": 4.1
+  },
+  "RSI 30/70 reversal | 1": {
+   "trades": 69229,
+   "right": 48.5,
+   "before": 0.54,
+   "after": -11.73,
+   "t_before": -0.3
+  },
+  "RSI 30/70 reversal | 2": {
+   "trades": 58668,
+   "right": 49.1,
+   "before": 1.44,
+   "after": -10.83,
+   "t_before": 0.4
+  },
+  "RSI 30/70 reversal | eod": {
+   "trades": 69229,
+   "right": 49.9,
+   "before": 4.74,
+   "after": -7.52,
+   "t_before": 3.0
+  },
+  "MACD crossover | 1": {
+   "trades": 163395,
+   "right": 48.0,
+   "before": 1.0,
+   "after": -11.27,
+   "t_before": 2.0
+  },
+  "MACD crossover | 2": {
+   "trades": 142466,
+   "right": 48.2,
+   "before": 1.2,
+   "after": -11.07,
+   "t_before": 1.9
+  },
+  "MACD crossover | eod": {
+   "trades": 163395,
+   "right": 49.2,
+   "before": 3.05,
+   "after": -9.22,
+   "t_before": 3.1
+  },
+  "Bollinger band touch | 1": {
+   "trades": 111726,
+   "right": 50.3,
+   "before": -1.61,
+   "after": -13.88,
+   "t_before": -0.6
+  },
+  "Bollinger band touch | 2": {
+   "trades": 100350,
+   "right": 50.5,
+   "before": -1.77,
+   "after": -14.04,
+   "t_before": 0.3
+  },
+  "Bollinger band touch | eod": {
+   "trades": 111726,
+   "right": 50.1,
+   "before": -2.47,
+   "after": -14.74,
+   "t_before": 1.1
+  },
+  "EMA 9/21 crossover | 1": {
+   "trades": 94707,
+   "right": 48.2,
+   "before": 1.53,
+   "after": -10.74,
+   "t_before": 2.4
+  },
+  "EMA 9/21 crossover | 2": {
+   "trades": 82522,
+   "right": 48.5,
+   "before": 1.71,
+   "after": -10.56,
+   "t_before": 2.0
+  },
+  "EMA 9/21 crossover | eod": {
+   "trades": 94707,
+   "right": 49.3,
+   "before": 2.85,
+   "after": -9.42,
+   "t_before": 2.4
+  },
+  "RSI + MACD + ADX together | 1": {
+   "trades": 26601,
+   "right": 46.9,
+   "before": 2.59,
+   "after": -9.68,
+   "t_before": -0.2
+  },
+  "RSI + MACD + ADX together | 2": {
+   "trades": 24172,
+   "right": 46.7,
+   "before": 2.08,
+   "after": -10.18,
+   "t_before": -1.1
+  },
+  "RSI + MACD + ADX together | eod": {
+   "trades": 26601,
+   "right": 47.4,
+   "before": 3.88,
+   "after": -8.39,
+   "t_before": -0.4
+  }
+ },
+ "T2 strongest 0.1%, 2024-Nov 2026": {
+  "trades": 90,
+  "days_traded": 15,
+  "of_days": 708,
+  "winners": 36.7,
+  "per_trade_before": 3.1,
+  "per_trade_after": -9.1,
+  "profit": -8211,
+  "per_year_pct": -0.29,
+  "worst_fall_pct": -2.7,
+  "t": -0.25,
+  "profit_without_best_5_days": -41129,
+  "by_year": {
+   "2024": 11994,
+   "2025": -21182,
+   "2026": 977
+  },
+  "direction_right_%": 53.03,
+  "all_signals": [
+   156,
+   4.6
+  ]
+ },
+ "T2 strongest 1%, 2024-Nov 2026": {
+  "trades": 7694,
+  "days_traded": 693,
+  "of_days": 708,
+  "winners": 49.0,
+  "per_trade_before": 7.7,
+  "per_trade_after": -4.6,
+  "profit": -351812,
+  "per_year_pct": -12.32,
+  "worst_fall_pct": -39.2,
+  "t": -2.27,
+  "profit_without_best_5_days": -455153,
+  "by_year": {
+   "2024": -150862,
+   "2025": -86440,
+   "2026": -114510
+  },
+  "direction_right_%": 53.03,
+  "all_signals": [
+   34481,
+   2.2
+  ]
+ },
+ "T2 strongest 1%, new days": {
+  "trades": 1423,
+  "days_traded": 148,
+  "of_days": 149,
+  "winners": 48.6,
+  "per_trade_before": 5.7,
+  "per_trade_after": -6.5,
+  "profit": -92818,
+  "per_year_pct": -15.45,
+  "worst_fall_pct": -9.5,
+  "t": -1.33,
+  "profit_without_best_5_days": -138692,
+  "by_year": {
+   "2026": -92818
+  },
+  "direction_right_%": 53.58,
+  "all_signals": [
+   3446,
+   -1.0
+  ]
+ }
+}
