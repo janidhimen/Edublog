@@ -59,3 +59,23 @@ The fixed **30-minute** setting (reported for information) did better on the new
 | 291 new companies, 2022-2026 | 10,094 | Rs +5,41,025 (Rs +3,33,433 without its best 5 days) | 1.67 |
 | Same, with 0.05% slippage a side instead of 0.02% | 10,094 | Rs -64,615 | -0.20 |
 | Never-seen days, all companies | 1,328 | Rs -1,26,219 | -1.26 |
+
+## Own indicators, events, market and flows (fifth study)
+
+Final period Jan 2024 to 13 Nov 2026, opened once, settings fixed before. No model is right every time.
+
+| | Same day: at 10:15 buy best 3, short worst 3, close 15:15 | Swing: best 10 of 300 shares, held 10 days |
+|---|---|---|
+| Profit a year after charges | 35.2% (t 4.04) | 16.2%, against 9.6% for all 300 shares (t of the difference 1.03) |
+| Harder costs | 20.3% (0.05% slippage a side, t 2.33) | 13.7% |
+| Without its best 5 days | 30.3% | still 4.3% a year ahead |
+| Days or years | up on 57% of days; 2024 +73%, 2025 +7%, 2026 +21% | ahead in 2024 and 2026, behind in 2025 |
+| Worst fall | 16% (27% with harder costs) | 22% |
+
+Both passed the rule written before. Limits found afterwards:
+
+- Estimated real slippage of the same-day picks is about 0.05% a side (from price bounce, `cost_check.py`). At that cost 2025-26 made -0.2% a year: nearly all profit came in 2024. Break-even is about 0.09%.
+- The same-day profit comes from group C; the 95 larger companies alone lost 9.3% a year.
+- Short selling gives most of it, and brokers do not allow intraday shorts in every such share. This was not checked.
+- Timing the Nifty with trend, VIX, breadth or foreign flows did not beat holding it in 2013-2023.
+- News was not tested directly: the free dated news covers only Sep 2024 to Jan 2025. Unusual price-and-volume jumps stand in for events.
