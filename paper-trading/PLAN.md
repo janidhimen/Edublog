@@ -64,3 +64,6 @@ Learning is walk-forward: every year is predicted by a model that saw only earli
 The price set leaves out companies that later failed or merged. They are added back from a second NSE set (July 2017 on), leaving out companies that only changed name. A share that stops trading is sold at its last known price. A share opening 4.5% or more higher is not bought. Cost is raised from 0.30% to 0.40% (the fixed depository fee is large on small positions); the harder case is 0.50%. The choosing step now needs t above 3 on 2013-2023 *and* t above 2 on 2018-2023 alone, where the company list is complete.
 
 **Fixed for the final period:** Track 2 = best 10 shares, held 10 days (choosing step: beats the 300 shares by 12.8% a year, t 3.96; 2.96 on 2018-2023). Track 3 failed the choosing step (no rule beat the Nifty), so it is not opened.
+
+Track 1 = at 10:15 buy the best 3 and short the worst 3, close at 15:15 (choosing step 2018-2023: 13.3 hundredths of a percent per trade after costs, t 6.28; 2.89 when entered 5 minutes later with 0.05% slippage). Shares already up or down over 9% that day are left out (price-limit risk).
+Both settings go to the final period once. Harder case for Track 1: 0.05% slippage each side; it must also stay positive.
