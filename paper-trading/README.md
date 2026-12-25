@@ -51,3 +51,11 @@ The fixed 60-minute setting, unchanged:
 | t-value | -1.84 | -1.37 |
 
 Failed. Learning again from more data also lost (Rs -8,211 and Rs -3,51,812 for the strongest 0.1% and 1%, 2024 to Nov 2026). All 33 rule and pattern results on the new companies lost after charges. The earlier small profits were not repeated.
+
+The fixed **30-minute** setting (reported for information) did better on the new companies but not on the new days:
+
+| 30-minute setting, held to 15:15 | Trades | Profit after charges | t |
+|---|---|---|---|
+| 291 new companies, 2022-2026 | 10,094 | Rs +5,41,025 (Rs +3,33,433 without its best 5 days) | 1.67 |
+| Same, with 0.05% slippage a side instead of 0.02% | 10,094 | Rs -64,615 | -0.20 |
+| Never-seen days, all companies | 1,328 | Rs -1,26,219 | -1.26 |
