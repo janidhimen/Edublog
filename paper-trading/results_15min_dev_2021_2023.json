@@ -1,0 +1,1603 @@
+{
+ "best": {
+  "kind": "Model, strongest 0.1%",
+  "hold": 4,
+  "cut": 27.627728987046122,
+  "right_direction": 51.7,
+  "all": {
+   "trades": 734,
+   "right": 56.4,
+   "before": 26.95,
+   "after": 14.69,
+   "t_before": 2.2
+  },
+  "acct": {
+   "trades": 379,
+   "days_traded": 118,
+   "of_days": 738,
+   "winners": 53.3,
+   "per_trade_before": 33.4,
+   "per_trade_after": 21.1,
+   "profit": 80022,
+   "per_year_pct": 2.69,
+   "worst_fall_pct": -3.9,
+   "t": 1.63,
+   "profit_without_best_5_days": 420,
+   "by_year": {
+    "2021": 84679,
+    "2022": -13096,
+    "2023": 8438
+   }
+  }
+ },
+ "rows": [
+  {
+   "kind": "Engulfing",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 34225,
+    "right": 45.8,
+    "before": -0.27,
+    "after": -12.54,
+    "t_before": -0.9
+   },
+   "acct": {
+    "trades": 33614,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 27.6,
+    "per_trade_before": -0.3,
+    "per_trade_after": -12.6,
+    "profit": -4219461,
+    "per_year_pct": -141.79,
+    "worst_fall_pct": -421.9,
+    "t": -47.25,
+    "profit_without_best_5_days": -4242162,
+    "by_year": {
+     "2021": -1413525,
+     "2022": -1485867,
+     "2023": -1320068
+    }
+   }
+  },
+  {
+   "kind": "Engulfing",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 32490,
+    "right": 47.3,
+    "before": 0.01,
+    "after": -12.26,
+    "t_before": 0.1
+   },
+   "acct": {
+    "trades": 31056,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 33.0,
+    "per_trade_before": 0.1,
+    "per_trade_after": -12.2,
+    "profit": -3791835,
+    "per_year_pct": -127.42,
+    "worst_fall_pct": -379.2,
+    "t": -35.56,
+    "profit_without_best_5_days": -3829645,
+    "by_year": {
+     "2021": -1202980,
+     "2022": -1394921,
+     "2023": -1193934
+    }
+   }
+  },
+  {
+   "kind": "Engulfing",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 29216,
+    "right": 48.1,
+    "before": 0.18,
+    "after": -12.09,
+    "t_before": 0.6
+   },
+   "acct": {
+    "trades": 23559,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 37.8,
+    "per_trade_before": 0.4,
+    "per_trade_after": -11.9,
+    "profit": -2795411,
+    "per_year_pct": -93.94,
+    "worst_fall_pct": -279.5,
+    "t": -22.1,
+    "profit_without_best_5_days": -2865092,
+    "by_year": {
+     "2021": -879350,
+     "2022": -1032662,
+     "2023": -883398
+    }
+   }
+  },
+  {
+   "kind": "Engulfing",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 34225,
+    "right": 49.2,
+    "before": 0.87,
+    "after": -11.4,
+    "t_before": 1.1
+   },
+   "acct": {
+    "trades": 7380,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 46.4,
+    "per_trade_before": 3.3,
+    "per_trade_after": -8.9,
+    "profit": -659127,
+    "per_year_pct": -22.15,
+    "worst_fall_pct": -69.9,
+    "t": -4.0,
+    "profit_without_best_5_days": -784077,
+    "by_year": {
+     "2021": -151391,
+     "2022": -123321,
+     "2023": -384415
+    }
+   }
+  },
+  {
+   "kind": "Hammer / shooting star",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 30529,
+    "right": 46.0,
+    "before": -1.28,
+    "after": -13.55,
+    "t_before": -4.8
+   },
+   "acct": {
+    "trades": 30204,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 27.6,
+    "per_trade_before": -1.3,
+    "per_trade_after": -13.6,
+    "profit": -4095314,
+    "per_year_pct": -137.62,
+    "worst_fall_pct": -409.5,
+    "t": -46.51,
+    "profit_without_best_5_days": -4112837,
+    "by_year": {
+     "2021": -1445251,
+     "2022": -1460477,
+     "2023": -1189586
+    }
+   }
+  },
+  {
+   "kind": "Hammer / shooting star",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 29376,
+    "right": 47.0,
+    "before": -1.49,
+    "after": -13.76,
+    "t_before": -3.9
+   },
+   "acct": {
+    "trades": 27460,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 33.2,
+    "per_trade_before": -1.4,
+    "per_trade_after": -13.7,
+    "profit": -3755792,
+    "per_year_pct": -126.21,
+    "worst_fall_pct": -375.6,
+    "t": -34.71,
+    "profit_without_best_5_days": -3790954,
+    "by_year": {
+     "2021": -1307174,
+     "2022": -1317483,
+     "2023": -1131136
+    }
+   }
+  },
+  {
+   "kind": "Hammer / shooting star",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 27012,
+    "right": 48.1,
+    "before": -1.92,
+    "after": -14.19,
+    "t_before": -2.9
+   },
+   "acct": {
+    "trades": 22155,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 37.8,
+    "per_trade_before": -1.7,
+    "per_trade_after": -14.0,
+    "profit": -3102659,
+    "per_year_pct": -104.26,
+    "worst_fall_pct": -310.0,
+    "t": -23.57,
+    "profit_without_best_5_days": -3163614,
+    "by_year": {
+     "2021": -1118132,
+     "2022": -1040082,
+     "2023": -944445
+    }
+   }
+  },
+  {
+   "kind": "Hammer / shooting star",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 30529,
+    "right": 47.6,
+    "before": -5.86,
+    "after": -18.13,
+    "t_before": -5.3
+   },
+   "acct": {
+    "trades": 7380,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 44.5,
+    "per_trade_before": -6.0,
+    "per_trade_after": -18.3,
+    "profit": -1350599,
+    "per_year_pct": -45.39,
+    "worst_fall_pct": -135.3,
+    "t": -8.45,
+    "profit_without_best_5_days": -1436588,
+    "by_year": {
+     "2021": -486558,
+     "2022": -391436,
+     "2023": -472605
+    }
+   }
+  },
+  {
+   "kind": "Morning / evening star",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 20353,
+    "right": 45.7,
+    "before": -0.16,
+    "after": -12.43,
+    "t_before": -0.8
+   },
+   "acct": {
+    "trades": 20272,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 25.8,
+    "per_trade_before": -0.2,
+    "per_trade_after": -12.4,
+    "profit": -2523395,
+    "per_year_pct": -84.8,
+    "worst_fall_pct": -252.3,
+    "t": -46.21,
+    "profit_without_best_5_days": -2539626,
+    "by_year": {
+     "2021": -809613,
+     "2022": -853854,
+     "2023": -859927
+    }
+   }
+  },
+  {
+   "kind": "Morning / evening star",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 19365,
+    "right": 46.5,
+    "before": -0.06,
+    "after": -12.33,
+    "t_before": 0.4
+   },
+   "acct": {
+    "trades": 19240,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 31.1,
+    "per_trade_before": -0.1,
+    "per_trade_after": -12.3,
+    "profit": -2370308,
+    "per_year_pct": -79.65,
+    "worst_fall_pct": -237.0,
+    "t": -32.34,
+    "profit_without_best_5_days": -2395792,
+    "by_year": {
+     "2021": -751972,
+     "2022": -780976,
+     "2023": -837360
+    }
+   }
+  },
+  {
+   "kind": "Morning / evening star",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 17719,
+    "right": 47.6,
+    "before": -0.22,
+    "after": -12.49,
+    "t_before": 0.1
+   },
+   "acct": {
+    "trades": 16057,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 36.1,
+    "per_trade_before": -0.3,
+    "per_trade_after": -12.6,
+    "profit": -2025911,
+    "per_year_pct": -68.08,
+    "worst_fall_pct": -202.6,
+    "t": -23.42,
+    "profit_without_best_5_days": -2073184,
+    "by_year": {
+     "2021": -732941,
+     "2022": -629362,
+     "2023": -663607
+    }
+   }
+  },
+  {
+   "kind": "Morning / evening star",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 20353,
+    "right": 48.8,
+    "before": 0.08,
+    "after": -12.19,
+    "t_before": 0.2
+   },
+   "acct": {
+    "trades": 7378,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 44.4,
+    "per_trade_before": 2.4,
+    "per_trade_after": -9.9,
+    "profit": -729014,
+    "per_year_pct": -24.5,
+    "worst_fall_pct": -74.8,
+    "t": -5.9,
+    "profit_without_best_5_days": -834302,
+    "by_year": {
+     "2021": -91307,
+     "2022": -345863,
+     "2023": -291844
+    }
+   }
+  },
+  {
+   "kind": "Inside bar breakout",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 32235,
+    "right": 45.8,
+    "before": -0.11,
+    "after": -12.37,
+    "t_before": -0.1
+   },
+   "acct": {
+    "trades": 32091,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 26.1,
+    "per_trade_before": -0.1,
+    "per_trade_after": -12.4,
+    "profit": -3967649,
+    "per_year_pct": -133.33,
+    "worst_fall_pct": -396.8,
+    "t": -49.43,
+    "profit_without_best_5_days": -3995725,
+    "by_year": {
+     "2021": -1311099,
+     "2022": -1328492,
+     "2023": -1328058
+    }
+   }
+  },
+  {
+   "kind": "Inside bar breakout",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 30914,
+    "right": 46.7,
+    "before": -0.0,
+    "after": -12.27,
+    "t_before": 0.0
+   },
+   "acct": {
+    "trades": 30459,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 31.6,
+    "per_trade_before": 0.0,
+    "per_trade_after": -12.2,
+    "profit": -3727682,
+    "per_year_pct": -125.27,
+    "worst_fall_pct": -372.8,
+    "t": -38.9,
+    "profit_without_best_5_days": -3769863,
+    "by_year": {
+     "2021": -1253514,
+     "2022": -1218160,
+     "2023": -1256009
+    }
+   }
+  },
+  {
+   "kind": "Inside bar breakout",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 28158,
+    "right": 47.4,
+    "before": -0.15,
+    "after": -12.42,
+    "t_before": -0.5
+   },
+   "acct": {
+    "trades": 23710,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 35.9,
+    "per_trade_before": -0.4,
+    "per_trade_after": -12.7,
+    "profit": -2999653,
+    "per_year_pct": -100.8,
+    "worst_fall_pct": -300.0,
+    "t": -26.44,
+    "profit_without_best_5_days": -3068497,
+    "by_year": {
+     "2021": -1046587,
+     "2022": -979772,
+     "2023": -973293
+    }
+   }
+  },
+  {
+   "kind": "Inside bar breakout",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 32235,
+    "right": 49.3,
+    "before": 2.42,
+    "after": -9.85,
+    "t_before": 3.0
+   },
+   "acct": {
+    "trades": 7380,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 45.1,
+    "per_trade_before": 5.3,
+    "per_trade_after": -6.9,
+    "profit": -512367,
+    "per_year_pct": -17.22,
+    "worst_fall_pct": -51.6,
+    "t": -3.48,
+    "profit_without_best_5_days": -623541,
+    "by_year": {
+     "2021": -195315,
+     "2022": -103600,
+     "2023": -213452
+    }
+   }
+  },
+  {
+   "kind": "Three soldiers / crows",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 11908,
+    "right": 45.6,
+    "before": -0.36,
+    "after": -12.63,
+    "t_before": -3.9
+   },
+   "acct": {
+    "trades": 11839,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 28.7,
+    "per_trade_before": -0.4,
+    "per_trade_after": -12.7,
+    "profit": -1499251,
+    "per_year_pct": -50.38,
+    "worst_fall_pct": -149.9,
+    "t": -27.46,
+    "profit_without_best_5_days": -1539809,
+    "by_year": {
+     "2021": -508471,
+     "2022": -509009,
+     "2023": -481772
+    }
+   }
+  },
+  {
+   "kind": "Three soldiers / crows",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 11392,
+    "right": 47.5,
+    "before": 1.1,
+    "after": -11.16,
+    "t_before": -1.3
+   },
+   "acct": {
+    "trades": 9476,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 33.9,
+    "per_trade_before": 0.7,
+    "per_trade_after": -11.6,
+    "profit": -1100213,
+    "per_year_pct": -36.97,
+    "worst_fall_pct": -110.0,
+    "t": -16.78,
+    "profit_without_best_5_days": -1159243,
+    "by_year": {
+     "2021": -351332,
+     "2022": -385419,
+     "2023": -363462
+    }
+   }
+  },
+  {
+   "kind": "Three soldiers / crows",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 10381,
+    "right": 49.5,
+    "before": 4.15,
+    "after": -8.12,
+    "t_before": 1.6
+   },
+   "acct": {
+    "trades": 8228,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 38.8,
+    "per_trade_before": 3.4,
+    "per_trade_after": -8.9,
+    "profit": -733389,
+    "per_year_pct": -24.65,
+    "worst_fall_pct": -73.5,
+    "t": -8.62,
+    "profit_without_best_5_days": -813735,
+    "by_year": {
+     "2021": -254518,
+     "2022": -198522,
+     "2023": -280349
+    }
+   }
+  },
+  {
+   "kind": "Three soldiers / crows",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 11908,
+    "right": 50.3,
+    "before": 6.05,
+    "after": -6.21,
+    "t_before": 2.1
+   },
+   "acct": {
+    "trades": 6719,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 44.9,
+    "per_trade_before": 7.6,
+    "per_trade_after": -4.6,
+    "profit": -310473,
+    "per_year_pct": -10.43,
+    "worst_fall_pct": -34.8,
+    "t": -2.13,
+    "profit_without_best_5_days": -400178,
+    "by_year": {
+     "2021": -20202,
+     "2022": -72876,
+     "2023": -217395
+    }
+   }
+  },
+  {
+   "kind": "Opening range breakout",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 33926,
+    "right": 46.2,
+    "before": -0.12,
+    "after": -12.39,
+    "t_before": -0.6
+   },
+   "acct": {
+    "trades": 29497,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 29.7,
+    "per_trade_before": -0.1,
+    "per_trade_after": -12.3,
+    "profit": -3639997,
+    "per_year_pct": -122.32,
+    "worst_fall_pct": -364.0,
+    "t": -42.57,
+    "profit_without_best_5_days": -3661506,
+    "by_year": {
+     "2021": -1247233,
+     "2022": -1162836,
+     "2023": -1229928
+    }
+   }
+  },
+  {
+   "kind": "Opening range breakout",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 33712,
+    "right": 47.5,
+    "before": 0.44,
+    "after": -11.83,
+    "t_before": 0.7
+   },
+   "acct": {
+    "trades": 23825,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 33.9,
+    "per_trade_before": 0.3,
+    "per_trade_after": -11.9,
+    "profit": -2846410,
+    "per_year_pct": -95.65,
+    "worst_fall_pct": -284.6,
+    "t": -27.72,
+    "profit_without_best_5_days": -2891211,
+    "by_year": {
+     "2021": -956256,
+     "2022": -871916,
+     "2023": -1018238
+    }
+   }
+  },
+  {
+   "kind": "Opening range breakout",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 33134,
+    "right": 48.1,
+    "before": 0.97,
+    "after": -11.3,
+    "t_before": 1.2
+   },
+   "acct": {
+    "trades": 17461,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 38.1,
+    "per_trade_before": 1.0,
+    "per_trade_after": -11.3,
+    "profit": -1975327,
+    "per_year_pct": -66.38,
+    "worst_fall_pct": -197.5,
+    "t": -16.09,
+    "profit_without_best_5_days": -2036075,
+    "by_year": {
+     "2021": -668213,
+     "2022": -635857,
+     "2023": -671257
+    }
+   }
+  },
+  {
+   "kind": "Opening range breakout",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 33926,
+    "right": 50.2,
+    "before": 5.01,
+    "after": -7.25,
+    "t_before": 3.1
+   },
+   "acct": {
+    "trades": 7380,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 45.7,
+    "per_trade_before": 4.6,
+    "per_trade_after": -7.7,
+    "profit": -569411,
+    "per_year_pct": -19.13,
+    "worst_fall_pct": -59.2,
+    "t": -2.84,
+    "profit_without_best_5_days": -721241,
+    "by_year": {
+     "2021": -212190,
+     "2022": -175288,
+     "2023": -181934
+    }
+   }
+  },
+  {
+   "kind": "RSI 30/70 reversal",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 28944,
+    "right": 46.9,
+    "before": -0.4,
+    "after": -12.66,
+    "t_before": 0.2
+   },
+   "acct": {
+    "trades": 28278,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 29.1,
+    "per_trade_before": -0.5,
+    "per_trade_after": -12.7,
+    "profit": -3601476,
+    "per_year_pct": -121.03,
+    "worst_fall_pct": -360.1,
+    "t": -35.64,
+    "profit_without_best_5_days": -3628639,
+    "by_year": {
+     "2021": -1275659,
+     "2022": -1231202,
+     "2023": -1094615
+    }
+   }
+  },
+  {
+   "kind": "RSI 30/70 reversal",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 27884,
+    "right": 47.5,
+    "before": -0.95,
+    "after": -13.22,
+    "t_before": -0.4
+   },
+   "acct": {
+    "trades": 26264,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 33.8,
+    "per_trade_before": -1.1,
+    "per_trade_after": -13.3,
+    "profit": -3499194,
+    "per_year_pct": -117.59,
+    "worst_fall_pct": -349.9,
+    "t": -27.05,
+    "profit_without_best_5_days": -3556766,
+    "by_year": {
+     "2021": -1166095,
+     "2022": -1218498,
+     "2023": -1114601
+    }
+   }
+  },
+  {
+   "kind": "RSI 30/70 reversal",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 25804,
+    "right": 48.5,
+    "before": -1.09,
+    "after": -13.36,
+    "t_before": 0.2
+   },
+   "acct": {
+    "trades": 20134,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 38.2,
+    "per_trade_before": -1.6,
+    "per_trade_after": -13.8,
+    "profit": -2786523,
+    "per_year_pct": -93.64,
+    "worst_fall_pct": -278.7,
+    "t": -19.69,
+    "profit_without_best_5_days": -2845931,
+    "by_year": {
+     "2021": -1013278,
+     "2022": -913768,
+     "2023": -859476
+    }
+   }
+  },
+  {
+   "kind": "RSI 30/70 reversal",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 28944,
+    "right": 49.3,
+    "before": -1.3,
+    "after": -13.57,
+    "t_before": 0.7
+   },
+   "acct": {
+    "trades": 7369,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 46.3,
+    "per_trade_before": -1.0,
+    "per_trade_after": -13.3,
+    "profit": -977830,
+    "per_year_pct": -32.86,
+    "worst_fall_pct": -101.0,
+    "t": -4.98,
+    "profit_without_best_5_days": -1100012,
+    "by_year": {
+     "2021": -479258,
+     "2022": -176041,
+     "2023": -322532
+    }
+   }
+  },
+  {
+   "kind": "MACD crossover",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 65654,
+    "right": 46.4,
+    "before": 0.31,
+    "after": -11.96,
+    "t_before": 2.1
+   },
+   "acct": {
+    "trades": 62527,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 26.9,
+    "per_trade_before": 0.2,
+    "per_trade_after": -12.1,
+    "profit": -7545171,
+    "per_year_pct": -253.55,
+    "worst_fall_pct": -754.5,
+    "t": -66.91,
+    "profit_without_best_5_days": -7573711,
+    "by_year": {
+     "2021": -2553316,
+     "2022": -2442113,
+     "2023": -2549742
+    }
+   }
+  },
+  {
+   "kind": "MACD crossover",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 63183,
+    "right": 47.4,
+    "before": 0.49,
+    "after": -11.78,
+    "t_before": 2.3
+   },
+   "acct": {
+    "trades": 51311,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 32.1,
+    "per_trade_before": 0.1,
+    "per_trade_after": -12.1,
+    "profit": -6225028,
+    "per_year_pct": -209.19,
+    "worst_fall_pct": -622.5,
+    "t": -45.75,
+    "profit_without_best_5_days": -6266612,
+    "by_year": {
+     "2021": -2103752,
+     "2022": -1982559,
+     "2023": -2138717
+    }
+   }
+  },
+  {
+   "kind": "MACD crossover",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 57979,
+    "right": 48.3,
+    "before": 1.27,
+    "after": -11.0,
+    "t_before": 3.5
+   },
+   "acct": {
+    "trades": 32760,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 37.4,
+    "per_trade_before": 0.7,
+    "per_trade_after": -11.6,
+    "profit": -3796979,
+    "per_year_pct": -127.59,
+    "worst_fall_pct": -379.7,
+    "t": -25.01,
+    "profit_without_best_5_days": -3888315,
+    "by_year": {
+     "2021": -1334583,
+     "2022": -1109938,
+     "2023": -1352459
+    }
+   }
+  },
+  {
+   "kind": "MACD crossover",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 65655,
+    "right": 49.3,
+    "before": 3.03,
+    "after": -9.23,
+    "t_before": 5.5
+   },
+   "acct": {
+    "trades": 7380,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 45.8,
+    "per_trade_before": 5.6,
+    "per_trade_after": -6.7,
+    "profit": -493415,
+    "per_year_pct": -16.58,
+    "worst_fall_pct": -55.6,
+    "t": -2.54,
+    "profit_without_best_5_days": -635629,
+    "by_year": {
+     "2021": -163345,
+     "2022": -94011,
+     "2023": -236060
+    }
+   }
+  },
+  {
+   "kind": "Bollinger band touch",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 48076,
+    "right": 50.7,
+    "before": -0.41,
+    "after": -12.68,
+    "t_before": -0.8
+   },
+   "acct": {
+    "trades": 39633,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 33.9,
+    "per_trade_before": -0.5,
+    "per_trade_after": -12.7,
+    "profit": -5041243,
+    "per_year_pct": -169.41,
+    "worst_fall_pct": -504.1,
+    "t": -39.12,
+    "profit_without_best_5_days": -5087871,
+    "by_year": {
+     "2021": -1609411,
+     "2022": -1703412,
+     "2023": -1728421
+    }
+   }
+  },
+  {
+   "kind": "Bollinger band touch",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 46118,
+    "right": 51.1,
+    "before": -0.58,
+    "after": -12.84,
+    "t_before": -0.5
+   },
+   "acct": {
+    "trades": 33429,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 38.1,
+    "per_trade_before": -1.0,
+    "per_trade_after": -13.3,
+    "profit": -4440826,
+    "per_year_pct": -149.23,
+    "worst_fall_pct": -444.1,
+    "t": -29.83,
+    "profit_without_best_5_days": -4504565,
+    "by_year": {
+     "2021": -1477426,
+     "2022": -1425184,
+     "2023": -1538217
+    }
+   }
+  },
+  {
+   "kind": "Bollinger band touch",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 41606,
+    "right": 50.6,
+    "before": -1.83,
+    "after": -14.1,
+    "t_before": -1.2
+   },
+   "acct": {
+    "trades": 22540,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 41.0,
+    "per_trade_before": -2.2,
+    "per_trade_after": -14.4,
+    "profit": -3253467,
+    "per_year_pct": -109.33,
+    "worst_fall_pct": -325.3,
+    "t": -20.09,
+    "profit_without_best_5_days": -3338769,
+    "by_year": {
+     "2021": -1070475,
+     "2022": -1096807,
+     "2023": -1086186
+    }
+   }
+  },
+  {
+   "kind": "Bollinger band touch",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 48077,
+    "right": 49.8,
+    "before": -4.0,
+    "after": -16.26,
+    "t_before": -2.5
+   },
+   "acct": {
+    "trades": 7380,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 47.7,
+    "per_trade_before": -1.5,
+    "per_trade_after": -13.8,
+    "profit": -1018024,
+    "per_year_pct": -34.21,
+    "worst_fall_pct": -103.6,
+    "t": -4.79,
+    "profit_without_best_5_days": -1164940,
+    "by_year": {
+     "2021": -303542,
+     "2022": -286325,
+     "2023": -428157
+    }
+   }
+  },
+  {
+   "kind": "EMA 9/21 crossover",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 36735,
+    "right": 46.4,
+    "before": 0.58,
+    "after": -11.69,
+    "t_before": 3.0
+   },
+   "acct": {
+    "trades": 36018,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 28.5,
+    "per_trade_before": 0.6,
+    "per_trade_after": -11.7,
+    "profit": -4207618,
+    "per_year_pct": -141.39,
+    "worst_fall_pct": -420.8,
+    "t": -45.83,
+    "profit_without_best_5_days": -4234476,
+    "by_year": {
+     "2021": -1414072,
+     "2022": -1338911,
+     "2023": -1454635
+    }
+   }
+  },
+  {
+   "kind": "EMA 9/21 crossover",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 35215,
+    "right": 48.0,
+    "before": 1.3,
+    "after": -10.97,
+    "t_before": 4.3
+   },
+   "acct": {
+    "trades": 31148,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 33.7,
+    "per_trade_before": 1.4,
+    "per_trade_after": -10.9,
+    "profit": -3398761,
+    "per_year_pct": -114.21,
+    "worst_fall_pct": -339.9,
+    "t": -30.84,
+    "profit_without_best_5_days": -3453387,
+    "by_year": {
+     "2021": -1097633,
+     "2022": -1113833,
+     "2023": -1187295
+    }
+   }
+  },
+  {
+   "kind": "EMA 9/21 crossover",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 32299,
+    "right": 48.4,
+    "before": 1.83,
+    "after": -10.44,
+    "t_before": 4.4
+   },
+   "acct": {
+    "trades": 23356,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 37.7,
+    "per_trade_before": 2.1,
+    "per_trade_after": -10.2,
+    "profit": -2383860,
+    "per_year_pct": -80.11,
+    "worst_fall_pct": -238.4,
+    "t": -18.07,
+    "profit_without_best_5_days": -2466225,
+    "by_year": {
+     "2021": -724819,
+     "2022": -753647,
+     "2023": -905394
+    }
+   }
+  },
+  {
+   "kind": "EMA 9/21 crossover",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 36735,
+    "right": 50.0,
+    "before": 4.68,
+    "after": -7.59,
+    "t_before": 6.2
+   },
+   "acct": {
+    "trades": 7379,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 45.8,
+    "per_trade_before": 6.4,
+    "per_trade_after": -5.9,
+    "profit": -433605,
+    "per_year_pct": -14.57,
+    "worst_fall_pct": -47.9,
+    "t": -2.43,
+    "profit_without_best_5_days": -549548,
+    "by_year": {
+     "2021": -41576,
+     "2022": -226113,
+     "2023": -165916
+    }
+   }
+  },
+  {
+   "kind": "RSI + MACD + ADX together",
+   "hold": 1,
+   "cut": 0.5,
+   "all": {
+    "trades": 10154,
+    "right": 46.0,
+    "before": 0.78,
+    "after": -11.49,
+    "t_before": 0.5
+   },
+   "acct": {
+    "trades": 10034,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 31.3,
+    "per_trade_before": 0.6,
+    "per_trade_after": -11.6,
+    "profit": -1166092,
+    "per_year_pct": -39.19,
+    "worst_fall_pct": -116.6,
+    "t": -20.85,
+    "profit_without_best_5_days": -1198165,
+    "by_year": {
+     "2021": -415481,
+     "2022": -357348,
+     "2023": -393263
+    }
+   }
+  },
+  {
+   "kind": "RSI + MACD + ADX together",
+   "hold": 2,
+   "cut": 0.5,
+   "all": {
+    "trades": 9791,
+    "right": 46.6,
+    "before": 0.63,
+    "after": -11.63,
+    "t_before": 0.0
+   },
+   "acct": {
+    "trades": 9521,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 35.0,
+    "per_trade_before": 0.4,
+    "per_trade_after": -11.8,
+    "profit": -1128065,
+    "per_year_pct": -37.91,
+    "worst_fall_pct": -112.8,
+    "t": -14.59,
+    "profit_without_best_5_days": -1173755,
+    "by_year": {
+     "2021": -392760,
+     "2022": -330897,
+     "2023": -404408
+    }
+   }
+  },
+  {
+   "kind": "RSI + MACD + ADX together",
+   "hold": 4,
+   "cut": 0.5,
+   "all": {
+    "trades": 8996,
+    "right": 47.3,
+    "before": 2.44,
+    "after": -9.83,
+    "t_before": 1.3
+   },
+   "acct": {
+    "trades": 8372,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 38.3,
+    "per_trade_before": 2.0,
+    "per_trade_after": -10.3,
+    "profit": -862497,
+    "per_year_pct": -28.98,
+    "worst_fall_pct": -86.3,
+    "t": -8.82,
+    "profit_without_best_5_days": -940662,
+    "by_year": {
+     "2021": -312079,
+     "2022": -235318,
+     "2023": -315101
+    }
+   }
+  },
+  {
+   "kind": "RSI + MACD + ADX together",
+   "hold": "eod",
+   "cut": 0.5,
+   "all": {
+    "trades": 10155,
+    "right": 49.3,
+    "before": 5.27,
+    "after": -7.0,
+    "t_before": 0.4
+   },
+   "acct": {
+    "trades": 6540,
+    "days_traded": 738,
+    "of_days": 738,
+    "winners": 43.8,
+    "per_trade_before": 4.4,
+    "per_trade_after": -7.8,
+    "profit": -512325,
+    "per_year_pct": -17.22,
+    "worst_fall_pct": -55.1,
+    "t": -3.07,
+    "profit_without_best_5_days": -631069,
+    "by_year": {
+     "2021": -88562,
+     "2022": -165797,
+     "2023": -257966
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 1%",
+   "hold": 1,
+   "cut": 8.426969724256852,
+   "right_direction": 50.73,
+   "all": {
+    "trades": 8323,
+    "right": 51.0,
+    "before": 3.94,
+    "after": -8.33,
+    "t_before": 1.8
+   },
+   "acct": {
+    "trades": 5186,
+    "days_traded": 520,
+    "of_days": 738,
+    "winners": 43.1,
+    "per_trade_before": 5.1,
+    "per_trade_after": -7.1,
+    "profit": -370555,
+    "per_year_pct": -12.45,
+    "worst_fall_pct": -39.2,
+    "t": -4.16,
+    "profit_without_best_5_days": -439813,
+    "by_year": {
+     "2021": -138163,
+     "2022": -176114,
+     "2023": -56278
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 0.1%",
+   "hold": 1,
+   "cut": 15.055644122968317,
+   "right_direction": 50.73,
+   "all": {
+    "trades": 829,
+    "right": 50.3,
+    "before": 6.77,
+    "after": -5.5,
+    "t_before": 1.1
+   },
+   "acct": {
+    "trades": 660,
+    "days_traded": 117,
+    "of_days": 738,
+    "winners": 43.9,
+    "per_trade_before": 6.0,
+    "per_trade_after": -6.2,
+    "profit": -41109,
+    "per_year_pct": -1.38,
+    "worst_fall_pct": -5.5,
+    "t": -1.12,
+    "profit_without_best_5_days": -90205,
+    "by_year": {
+     "2021": -16901,
+     "2022": -31953,
+     "2023": 7745
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 1%",
+   "hold": 2,
+   "cut": 11.316931535506804,
+   "right_direction": 51.02,
+   "all": {
+    "trades": 8020,
+    "right": 52.3,
+    "before": 7.53,
+    "after": -4.74,
+    "t_before": 3.4
+   },
+   "acct": {
+    "trades": 4169,
+    "days_traded": 453,
+    "of_days": 738,
+    "winners": 45.6,
+    "per_trade_before": 5.6,
+    "per_trade_after": -6.6,
+    "profit": -276782,
+    "per_year_pct": -9.3,
+    "worst_fall_pct": -30.6,
+    "t": -2.92,
+    "profit_without_best_5_days": -355640,
+    "by_year": {
+     "2021": -40948,
+     "2022": -120536,
+     "2023": -115299
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 0.1%",
+   "hold": 2,
+   "cut": 21.02080818225885,
+   "right_direction": 51.02,
+   "all": {
+    "trades": 800,
+    "right": 55.1,
+    "before": 20.55,
+    "after": 8.28,
+    "t_before": 3.9
+   },
+   "acct": {
+    "trades": 515,
+    "days_traded": 106,
+    "of_days": 738,
+    "winners": 50.9,
+    "per_trade_before": 18.3,
+    "per_trade_after": 6.1,
+    "profit": 31188,
+    "per_year_pct": 1.05,
+    "worst_fall_pct": -3.2,
+    "t": 0.75,
+    "profit_without_best_5_days": -29236,
+    "by_year": {
+     "2021": 54098,
+     "2022": -13090,
+     "2023": -9820
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 1%",
+   "hold": 4,
+   "cut": 15.41170277108392,
+   "right_direction": 51.7,
+   "all": {
+    "trades": 7325,
+    "right": 52.7,
+    "before": 8.73,
+    "after": -3.54,
+    "t_before": 0.5
+   },
+   "acct": {
+    "trades": 3250,
+    "days_traded": 490,
+    "of_days": 738,
+    "winners": 46.0,
+    "per_trade_before": 5.7,
+    "per_trade_after": -6.5,
+    "profit": -211920,
+    "per_year_pct": -7.12,
+    "worst_fall_pct": -25.4,
+    "t": -2.05,
+    "profit_without_best_5_days": -308286,
+    "by_year": {
+     "2021": -1165,
+     "2022": -160013,
+     "2023": -50741
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 0.1%",
+   "hold": 4,
+   "cut": 27.627728987046122,
+   "right_direction": 51.7,
+   "all": {
+    "trades": 734,
+    "right": 56.4,
+    "before": 26.95,
+    "after": 14.69,
+    "t_before": 2.2
+   },
+   "acct": {
+    "trades": 379,
+    "days_traded": 118,
+    "of_days": 738,
+    "winners": 53.3,
+    "per_trade_before": 33.4,
+    "per_trade_after": 21.1,
+    "profit": 80022,
+    "per_year_pct": 2.69,
+    "worst_fall_pct": -3.9,
+    "t": 1.63,
+    "profit_without_best_5_days": 420,
+    "by_year": {
+     "2021": 84679,
+     "2022": -13096,
+     "2023": 8438
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 1%",
+   "hold": "eod",
+   "cut": 28.162746082553934,
+   "right_direction": 52.12,
+   "all": {
+    "trades": 8456,
+    "right": 58.1,
+    "before": 23.12,
+    "after": 10.85,
+    "t_before": 0.9
+   },
+   "acct": {
+    "trades": 1511,
+    "days_traded": 505,
+    "of_days": 738,
+    "winners": 53.5,
+    "per_trade_before": 21.7,
+    "per_trade_after": 9.5,
+    "profit": 143138,
+    "per_year_pct": 4.81,
+    "worst_fall_pct": -6.4,
+    "t": 1.06,
+    "profit_without_best_5_days": 8857,
+    "by_year": {
+     "2021": 133100,
+     "2022": -1972,
+     "2023": 12011
+    }
+   }
+  },
+  {
+   "kind": "Model, strongest 0.1%",
+   "hold": "eod",
+   "cut": 46.81552268454026,
+   "right_direction": 52.12,
+   "all": {
+    "trades": 850,
+    "right": 62.0,
+    "before": 26.73,
+    "after": 14.46,
+    "t_before": 0.4
+   },
+   "acct": {
+    "trades": 198,
+    "days_traded": 107,
+    "of_days": 738,
+    "winners": 52.5,
+    "per_trade_before": 10.5,
+    "per_trade_after": -1.8,
+    "profit": -3547,
+    "per_year_pct": -0.12,
+    "worst_fall_pct": -5.1,
+    "t": -0.08,
+    "profit_without_best_5_days": -37422,
+    "by_year": {
+     "2021": 38833,
+     "2022": -22196,
+     "2023": -20184
+    }
+   }
+  }
+ ]
+}

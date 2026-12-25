@@ -1,0 +1,19 @@
+{
+  "university": "Veer Narmad South Gujarat University (VNSGU)",
+  "programme": "Third Year BBA, Semester 6 (effective from A.Y. 2025-26)",
+  "course": "DSE-3 Investment and Portfolio Management (Finance Elective Group)",
+  "subject_code": "2508000706030002",
+  "credits": 4,
+  "assessment": "University examination 50 marks (2 hours) + internal 50 marks = 100",
+  "medium": "English",
+  "source": "https://www.vnsgu.ac.in/uploads/syllabus/Syllabus%20(2025-2026)/Commerce/UG/B.B.A.%20Sem-5%20%26%206%20%20Syllabus-2025-26%20(Dt.%2017-05-2025).pdf",
+  "source_note": "Transcribed by reading the scanned PDF, pages 3 and 35",
+  "units": [
+    {"no": 1, "title": "Introduction to Investment", "weight": 15, "topics": ["Basic concept, objectives and characteristics of investment", "Investment vs. speculation and gambling", "Investment decision making process", "Different investment alternatives and their risk and return profile"]},
+    {"no": 2, "title": "Operations of Indian Stock Market", "weight": 20, "topics": ["Basics of stock market; new issue market: IPO, book building procedure, listing of securities", "Secondary market: types of brokers, types of orders, mechanics of investing", "Basic objectives and functions: SEBI, NSE, BSE, NSDL"]},
+    {"no": 3, "title": "Security Analysis", "weight": 20, "topics": ["Methods of security analysis: basic theory of technical analysis (RSI, MACD)", "Fundamental analysis (economic, industry and company)"]},
+    {"no": 4, "title": "Introduction to Portfolio Management", "weight": 25, "topics": ["Meaning of portfolio and portfolio management", "Concept of diversification and portfolio management process", "Portfolio analysis and evaluation: Markowitz Model, Sharpe Single Index Model, Capital Assets Pricing Model (theory and examples)"]},
+    {"no": 5, "title": "Mutual Fund - An Investment Avenue", "weight": 20, "topics": ["Concept, types and benefits of mutual funds, NAV, entry and exit load, risk in mutual funds, flow chart of mutual fund, AMCs", "Basics of Exchange Traded Funds (ETFs) and overview of Systematic Investment Plan (SIP)"]}
+  ],
+  "readings": ["P. Pandian, Security Analysis & Portfolio Management, Vikas Publishing", "Kevin S. (2011), Security Analysis and Portfolio Management, PHI Learning", "Fischer & Jordan, Security Analysis and Portfolio Management, PHI", "Amling Frederic, Investment, Prentice Hall", "Fuller & Farrell, Modern Investment and Security Analysis, McGraw Hill", "Bhalla V.K., Investment Management: Security Analysis and Portfolio Management, S. Chand"]
+}

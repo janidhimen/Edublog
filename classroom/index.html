@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Investment classroom</title>
+<meta name="claude:search" content="An AI classroom for BBA Semester 6 Investment and Portfolio Management. Students take short lessons that teach one small idea and test it at once, like a language-learning app, watch a short animated story class with two lively talking characters, or pick a syllabus topic for a full class, where an AI teacher explains it one idea at a time on a green blackboard, asks questions, solves numericals step by step and answers doubts. Also lists university exam circulars. An AI tutor, quiz course or virtual class.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Kalam:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--board:#1e4238;--deep:#173329;--chalk:#f4f3ec;--dust:#b9cbc2;--yellow:#f7d774;--wood:#8a5226;--line:#48685e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 130px}
+body{margin:0;background:var(--board);color:var(--chalk);font:17px/1.6 "Hind Vadodara",Hind,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2,h3{font-family:Kalam,"Hind Vadodara",cursive;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,7vw,52px)}h2{font-size:26px;margin-bottom:12px}h3{font-size:20px;color:var(--yellow);margin:18px 0 4px}
+.in{max-width:980px;margin:auto;padding:0 18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:34px 24px}
+.top p{margin:12px 0 0;max-width:46ch}
+svg{width:100%;height:auto;display:block}svg text{font:700 17px Kalam,cursive;fill:var(--chalk)}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--dust);background:transparent;border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--yellow)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+a{color:var(--yellow)}[hidden]{display:none!important}
+.dim{color:var(--dust);font-size:15px}
+.lower{background:var(--deep);padding-block:26px 34px}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:14px;padding:13px 0;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}summary span:last-child{color:var(--yellow);white-space:nowrap}
+.topic{display:block;width:100%;text-align:left;margin:0 0 10px}
+.circ{margin:0 0 14px;padding:0;list-style:none}.circ li{padding:9px 0;border-top:1px solid var(--line)}
+#class{padding-block:22px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.said{width:fit-content;max-width:88%;margin:22px 0 22px auto;border:1.5px dashed var(--yellow);border-radius:6px;padding:9px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.board p{margin:9px 0}.board ul,.board ol{margin:9px 0;padding-left:1.4em}.board strong{color:var(--yellow)}.board{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:6px 11px;text-align:left}
+.vnote{align-self:center}.after{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.oops{border-left:0;background:var(--deep);border-radius:6px;padding:10px 14px}
+form{position:fixed;inset:auto 0 0;background:var(--wood);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+form .in{display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;resize:none;max-height:34vh;background:var(--deep);border:0;border-radius:6px;padding:10px 13px;font-size:17px}
+textarea::placeholder{color:var(--dust)}
+.go{background:var(--yellow);border-color:var(--yellow);color:#22291c;font-weight:600}
+.poster{display:flex;gap:18px;align-items:center;width:100%;text-align:left;background:var(--yellow);color:#22291c;border:0;padding:12px 18px;margin-bottom:30px}.poster svg{width:150px;flex:none}.poster strong{display:block;font:700 24px/1.2 Kalam,cursive}
+#story{padding-block:22px;max-width:760px}
+#show{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#86c5dd;transition:background .5s}
+#show[data-scene=rain]{background:#52687c}#show[data-scene=sun],#show[data-scene=ice]{background:#f3b14b}#show[data-scene=calm]{background:#2c3f78}#show[data-scene=class]{background:#d9a066}
+#show::after{content:"";position:absolute;inset:auto 0 0;height:15%;background:#6b7f4a}#show[data-scene=class]::after{background:#8a5226}
+.sun{position:absolute;right:42%;top:7%;width:15%;aspect-ratio:1;border-radius:50%;background:#fff0a8;transform:translateY(-190%);transition:transform .7s}[data-scene=sun] .sun,[data-scene=ice] .sun,[data-scene=umbrella] .sun{transform:none}
+[data-scene=calm] .sun{transform:none;background:#e8ecf7}
+.drops i{position:absolute;top:-12%;width:3px;height:11%;background:#cfe6f5;border-radius:3px;opacity:0}[data-scene=rain] .drops i{opacity:.8;animation:fall .7s linear infinite}
+.shop{position:absolute;bottom:13%;width:27%;transform:scale(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.left{left:22%}.right{right:22%}
+:is([data-scene=umbrella],[data-scene=rain],[data-scene=sun],[data-scene=both]) .left,:is([data-scene=ice],[data-scene=both]) .right{transform:none}
+.tag{position:absolute;top:22%;font:700 clamp(20px,5vw,34px) Kalam,cursive;color:#22291c;background:var(--chalk);border-radius:6px;padding:2px 12px}.tag:empty{display:none}.tl{left:24%}.tr{right:24%}
+.who{position:absolute;bottom:0;width:27%;z-index:1;transform-origin:bottom;transition:transform .25s}.who.t{left:1%}.who.j{right:1%}
+.who.talk{transform:scale(1.14);animation:bob .42s ease-in-out infinite alternate}.who.talk .mouth{animation:talk .19s ease-in-out infinite alternate}.who.yay{animation:hop .3s ease-out 4 alternate}
+.mouth{transform-box:fill-box;transform-origin:center}
+#says{min-height:200px;padding-top:18px;font-size:21px;line-height:1.45}#says .name{color:var(--yellow);font:700 20px Kalam,cursive}#says .opt{font-size:18px}
+@keyframes fall{to{top:104%}}@keyframes bob{to{transform:scale(1.14) translateY(-5%) rotate(1.500deg)}}@keyframes talk{to{transform:scaleY(3)}}@keyframes hop{to{transform:translateY(-22%)}}
+@media(prefers-reduced-motion:reduce){#show *{animation:none!important;transition:none}}
+@media(max-width:480px){.poster svg{width:104px}.poster strong{font-size:20px}}
+#path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+#path button{display:flex;gap:12px;align-items:center;width:100%;height:100%;text-align:left;padding:12px 14px}
+#path b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--dust);display:grid;place-items:center;font-family:Kalam,cursive}
+#path .ok b{background:var(--yellow);border-color:var(--yellow);color:#22291c}#path .next{border-color:var(--yellow)}
+#lesson{padding-block:22px;max-width:680px}.track{height:12px;border-radius:6px;background:var(--deep);overflow:hidden;margin-bottom:26px}
+.track i{display:block;height:100%;width:0;background:var(--yellow);transition:width .25s}#stage{outline:0}
+#stage .idea{font-size:21px;line-height:1.55;margin:0 0 26px}#stage .idea strong{color:var(--yellow)}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 15px}.opt.right{border-color:var(--yellow);background:var(--deep)}.opt.wrong{border-style:dashed;text-decoration:line-through}.opt:disabled{opacity:1}
+.num{display:flex;gap:10px;align-items:center;margin-bottom:14px}.num input{font:inherit;width:9em;min-height:48px;color:inherit;background:var(--deep);border:1.5px solid var(--dust);border-radius:6px;padding:8px 12px}
+.tell{background:var(--deep);border-radius:6px;padding:12px 16px;margin:16px 0}.tell strong{color:var(--yellow)}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px}}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="in top">
+    <div>
+      <h1>Investment and Portfolio Management</h1>
+      <p>T.Y. BBA Semester 6, DSE-3. Learn one small idea, test it at once, and move ahead. When you want more, your AI teacher takes a full class.</p>
+      <p class="dim">Ask in English, ગુજરાતી or हिन्दी.</p>
+    </div>
+    <svg viewBox="0 0 440 270" role="img" aria-label="Blackboard sketch: total risk falls as more shares are added, but market risk remains">
+      <g fill="none" stroke="#f4f3ec" stroke-width="3" stroke-linecap="round"><path d="M46 18C44 90 47 160 46 232C160 230 300 234 424 231"/><path d="M60 40C92 130 160 163 412 169" stroke="#f7d774" stroke-width="4"/><path d="M50 182H414" stroke-dasharray="9 9"/></g>
+      <text x="58" y="26">Risk</text><text x="268" y="258">Number of shares</text><text x="150" y="112" style="fill:#f7d774">Diversification lowers risk...</text><text x="150" y="212">...but market risk stays</text>
+    </svg>
+  </div>
+  <div class="lower"><div class="in">
+    <button id="play" type="button" class="poster">
+      <svg viewBox="0 0 150 90" aria-hidden="true"><use href="#meera" x="4" y="12" width="70" height="78"/><use href="#rohan" x="76" y="12" width="70" height="78"/></svg>
+      <span><strong>Story class: Why diversify?</strong>Maya and Raj, with sound. About 2 minutes.</span>
+    </button>
+    <h2>Quick lessons: Unit 4</h2>
+    <p class="dim" id="done"></p>
+    <ol id="path"></ol>
+    <h2 style="margin-top:30px">Full class with the AI teacher</h2>
+    <div id="units"></div>
+    <h2 style="margin-top:30px">Exam circulars</h2>
+    <p class="dim">From the university circulars page, as listed on 22 December 2026. Open the PDF for the rule itself, and check <a href="https://www.vnsgu.ac.in/circulars" target="_blank" rel="noopener">the university page</a> for newer ones.</p>
+    <details><summary><span>Show the list</span><span id="count"></span></summary><ul class="circ" id="circ"></ul></details>
+    <p class="dim">A teacher's pilot, not an official university service. Answers come from Claude, an AI that can make mistakes, and use your own Claude account. Please do not type names, phone numbers or enrolment numbers.</p>
+  </div></div>
+</main>
+<main id="class" class="in" hidden>
+  <div class="bar"><h2 style="margin:0">Class in progress</h2><button id="leave" type="button">New class</button></div>
+  <div id="log"></div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="meera" viewBox="0 0 120 134"><circle cx="60" cy="13" r="12" fill="#2b1a16"/><path d="M22 62C18 14 102 14 98 62L94 86H26Z" fill="#2b1a16"/><path d="M14 134C16 104 38 96 60 96S104 104 106 134Z" fill="#d8436b"/><path d="M36 99C58 118 76 122 100 116L104 126C70 132 46 122 28 104Z" fill="#f7d774"/><path d="M50 84H70V100Q60 108 50 100Z" fill="#a9683f"/><ellipse cx="60" cy="58" rx="29" ry="33" fill="#bf7c4f"/><path d="M31 52C34 28 54 26 60 30C68 26 88 30 89 52C80 46 68 42 60 34C52 42 40 46 31 52Z" fill="#2b1a16"/><circle cx="60" cy="42" r="2.6" fill="#c2203f"/><g class="eyes" fill="#241611"><circle cx="49" cy="57" r="3.6"/><circle cx="71" cy="57" r="3.6"/></g><path d="M42 48Q49 44 55 48M65 48Q71 44 78 48" stroke="#2b1a16" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="60" cy="75" rx="9" ry="3" fill="#6d1424"/></symbol>
+  <symbol id="rohan" viewBox="0 0 120 134"><path d="M14 134C16 106 38 97 60 97S104 106 106 134Z" fill="#2f7fd1"/><path d="M52 98L60 112L68 98Z" fill="#fff"/><path d="M50 84H70V100Q60 108 50 100Z" fill="#8f5733"/><ellipse cx="60" cy="58" rx="30" ry="33" fill="#a86a40"/><path d="M28 54C24 20 44 10 58 16C70 4 100 18 92 54C88 42 82 36 74 36C62 40 44 34 36 38C32 42 30 48 28 54Z" fill="#17110f"/><g class="eyes" fill="#1c120e"><circle cx="49" cy="58" r="3.6"/><circle cx="71" cy="58" r="3.6"/></g><g fill="none" stroke="#f4f3ec" stroke-width="2.4"><circle cx="49" cy="58" r="9.5"/><circle cx="71" cy="58" r="9.5"/><path d="M58.500 57H61.500"/></g><ellipse class="mouth" cx="60" cy="77" rx="9" ry="3" fill="#5d1420"/></symbol>
+</svg>
+<main id="story" class="in" hidden>
+  <div class="bar"><h2 style="margin:0">Why diversify?</h2><button id="sleave" type="button">Leave</button></div>
+  <div id="show" data-scene="class">
+    <div class="sky" aria-hidden="true"><i class="sun"></i><div class="drops"></div>
+      <svg class="shop left" viewBox="0 0 120 100"><path d="M10 38H110V100H10Z" fill="#e9dcc0"/><path d="M4 38L16 14H104L116 38Z" fill="#7a4bb0"/><path d="M60 50C40 50 32 64 32 70H88C88 64 80 50 60 50Z" fill="#d8436b"/><path d="M60 50V88Q60 94 54 92" stroke="#2b1a16" stroke-width="3" fill="none"/></svg>
+      <svg class="shop right" viewBox="0 0 120 100"><path d="M10 38H110V100H10Z" fill="#fbeff2"/><path d="M4 38L16 14H104L116 38Z" fill="#e8702a"/><path d="M46 66H74L60 96Z" fill="#c98a45"/><circle cx="52" cy="60" r="10" fill="#f59ab5"/><circle cx="68" cy="60" r="10" fill="#8ed3b0"/><circle cx="60" cy="50" r="10" fill="#fff3c9"/></svg>
+      <b class="tag tl"></b><b class="tag tr"></b></div>
+    <svg class="who t" viewBox="0 0 120 134" aria-hidden="true"></svg><svg class="who j" viewBox="0 0 120 134" aria-hidden="true"></svg>
+  </div>
+  <div id="says" aria-live="polite"></div>
+  <p class="dim">AI-made voices and invented characters. The numbers are made up for teaching.</p>
+</main>
+<main id="lesson" class="in" hidden>
+  <div class="bar"><h2 id="ltitle" style="margin:0"></h2><button id="lleave" type="button">Leave lesson</button></div>
+  <div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" id="track"><i></i></div>
+  <div id="stage" tabindex="-1"></div>
+</main>
+<form id="ask"><div class="in">
+  <textarea id="q" rows="1" maxlength="4000" placeholder="Type a doubt or a numerical" aria-label="Your answer, doubt or numerical"></textarea>
+  <button class="go" id="go">Ask</button>
+</div></form>
+<script type="application/json" id="data">{"syllabus": {"university": "Veer Narmad South Gujarat University (VNSGU)", "programme": "Third Year BBA, Semester 6 (effective from A.Y. 2025-26)", "course": "DSE-3 Investment and Portfolio Management (Finance Elective Group)", "subject_code": "2508000706030002", "credits": 4, "assessment": "University examination 50 marks (2 hours) + internal 50 marks = 100", "medium": "English", "source": "https://www.vnsgu.ac.in/uploads/syllabus/Syllabus%20(2025-2026)/Commerce/UG/B.B.A.%20Sem-5%20%26%206%20%20Syllabus-2025-26%20(Dt.%2017-05-2025).pdf", "source_note": "Transcribed by reading the scanned PDF, pages 3 and 35", "units": [{"no": 1, "title": "Introduction to Investment", "weight": 15, "topics": ["Basic concept, objectives and characteristics of investment", "Investment vs. speculation and gambling", "Investment decision making process", "Different investment alternatives and their risk and return profile"]}, {"no": 2, "title": "Operations of Indian Stock Market", "weight": 20, "topics": ["Basics of stock market; new issue market: IPO, book building procedure, listing of securities", "Secondary market: types of brokers, types of orders, mechanics of investing", "Basic objectives and functions: SEBI, NSE, BSE, NSDL"]}, {"no": 3, "title": "Security Analysis", "weight": 20, "topics": ["Methods of security analysis: basic theory of technical analysis (RSI, MACD)", "Fundamental analysis (economic, industry and company)"]}, {"no": 4, "title": "Introduction to Portfolio Management", "weight": 25, "topics": ["Meaning of portfolio and portfolio management", "Concept of diversification and portfolio management process", "Portfolio analysis and evaluation: Markowitz Model, Sharpe Single Index Model, Capital Assets Pricing Model (theory and examples)"]}, {"no": 5, "title": "Mutual Fund - An Investment Avenue", "weight": 20, "topics": ["Concept, types and benefits of mutual funds, NAV, entry and exit load, risk in mutual funds, flow chart of mutual fund, AMCs", "Basics of Exchange Traded Funds (ETFs) and overview of Systematic Investment Plan (SIP)"]}], "readings": ["P. Pandian, Security Analysis & Portfolio Management, Vikas Publishing", "Kevin S. (2011), Security Analysis and Portfolio Management, PHI Learning", "Fischer & Jordan, Security Analysis and Portfolio Management, PHI", "Amling Frederic, Investment, Prentice Hall", "Fuller & Farrell, Modern Investment and Security Analysis, McGraw Hill", "Bhalla V.K., Investment Management: Security Analysis and Portfolio Management, S. Chand"]}, "circulars": [{"title": "RA/RC Circular", "number": "25074/2026", "date": "2026-12-07", "url": "https://www.vnsgu.ac.in/file/082a9673f86a48ecc479d7ef6d00b666/Circular_20261210112851045.pdf"}, {"title": "Hall Ticket Error", "number": "EXAM/SANKALAN/19482/2025", "date": "2025-09-24", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d700c34e/Circular_20261222150859958.pdf"}, {"title": "Examination Fee", "number": "EXAM/SANKALAN/017530/2025", "date": "2025-05-16", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d700ca06/Circular_20261222152351067.pdf"}, {"title": "Examination Circular", "number": "EXAM/SANKALAN/016456/2025", "date": "2025-05-07", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d700ccf5/Circular_20261222152746503.pdf"}, {"title": "Online Fee Payment", "number": "EXAM/ERP CELL/7534/2025", "date": "2025-04-03", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d700d969/Circular_20261222153524169.pdf"}, {"title": "Marks Entry", "number": "EXAM/ERP/011086/2025", "date": "2025-03-25", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d7010884/Circular_20261222155739598.pdf"}, {"title": "Examination Form Verification", "number": "EXAM/SANKALAN/19065/2025", "date": "2024-09-13", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d700e1a6/Circular_20261222153929417.pdf"}, {"title": "Internal Marks (DLO)", "number": "EXAM/SCIENCE/9096/2024", "date": "2024-04-16", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d7012b0d/Circular_20261222160903853.pdf"}, {"title": "NEP ATKT", "number": "EXAM/SANKALAN/8642/2024", "date": "2024-04-06", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d701372b/Circular_20261222161056275.pdf"}, {"title": "NEP CCE and SEE", "number": "EXAM/SANKALAN/27952/2023", "date": "2023-12-11", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d70145b6/Circular_20261222161404739.pdf"}, {"title": "Internal Gracing", "number": "EXAM/A/26671/2023", "date": "2023-11-10", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d701492c/Circular_20261222161736967.pdf"}, {"title": "NEP Form Withdrawal and Internal Eligibility", "number": "EXAM/AF BRANCH/23469/2023", "date": "2023-10-23", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d700f56b/Circular_20261222154707873.pdf"}, {"title": "Examination ERP Process", "number": "EXAM/ERP/020332/2023", "date": "2023-08-01", "url": "https://www.vnsgu.ac.in/file/a21920251def579f1a11e102d700fb1a/Circular_20261222155053443.pdf"}], "lessons": [{"id": "portfolio", "title": "What is a portfolio?", "cards": ["Your mother keeps some money in a fixed deposit, some in gold and some in a mutual fund. Together, these are her **portfolio**: all the investments a person holds.", "**Portfolio management** means choosing that mix, watching it and changing it, so that the return is worth the risk for that particular person."], "questions": [{"ask": "Which of these is a portfolio?", "options": ["An FD, some gold and shares of two companies", "Only the price of one share", "A bank's interest rate"], "why": "A portfolio is the whole collection of investments held together."}, {"ask": "Portfolio management mainly tries to balance two things. Which two?", "options": ["Risk and return", "Tax and salary", "Price and colour of the certificate"], "why": "Every portfolio decision asks: is this return worth this risk?"}, {"ask": "A retired teacher and a 22-year-old should hold the same portfolio.", "options": ["False", "True"], "why": "They differ in goals, time and ability to bear loss, so the right mix differs too."}, {"ask": "Portfolio management ends once the investments are bought.", "options": ["False", "True"], "why": "It continues: watch the results and revise the mix when needed."}]}, {"id": "diversify", "title": "Why diversify?", "cards": ["A trader sells only umbrellas. In a dry year he suffers. If he also sells ice cream, a dry year hurts one business but helps the other.", "**Diversification** means spreading money across investments that do not all move together. A loss in one can be softened by another.", "How closely two shares move together is measured by **correlation**, from -1 (exactly opposite) to +1 (exactly together). The lower it is, the more risk falls."], "questions": [{"ask": "Why does the trader add ice cream to umbrellas?", "options": ["Because both do not suffer at the same time", "Because ice cream always makes a profit", "Because two shops cost less than one"], "why": "It is not about more items, but items that behave differently."}, {"ask": "Which correlation reduces risk the most?", "options": ["-1", "0", "+1"], "why": "At -1 the two move in exactly opposite ways, so ups and downs can cancel."}, {"ask": "Two shares have correlation +1. What does combining them do to risk?", "options": ["Only averages it, with no reduction", "Removes it fully", "Always doubles it"], "why": "They rise and fall together, so nothing cancels."}, {"ask": "Which is better diversified?", "options": ["A bank, a medicine and a cement company", "Three textile companies in Surat"], "why": "Three textile firms face the same problems at the same time."}]}, {"id": "process", "title": "The portfolio management process", "cards": ["Think of planning a family trip: decide the purpose and budget, study the options, choose, travel, then look back and learn.", "A portfolio follows similar steps: **1. Set objectives and limits. 2. Analyse securities. 3. Construct the portfolio. 4. Revise it. 5. Evaluate performance.** Books may name the steps a little differently."], "questions": [{"ask": "What comes first?", "options": ["Setting the investor's objectives", "Buying shares", "Measuring performance"], "why": "Without a goal, you cannot say which investment is suitable."}, {"ask": "Choosing which securities to hold, and how much of each, is called...", "options": ["Portfolio construction", "Portfolio evaluation", "Listing"], "why": "Construction decides both the selection and the weights."}, {"ask": "Shares have grown from 50% to 70% of the portfolio, so some are sold to return to 50%. Which step is this?", "options": ["Portfolio revision", "Setting objectives", "Security analysis"], "why": "Bringing the mix back to plan is revision, also called rebalancing."}, {"ask": "Comparing the portfolio's return and risk with a benchmark is...", "options": ["Performance evaluation", "Security analysis", "Book building"], "why": "Evaluation asks whether the result was good for the risk taken."}]}, {"id": "risk", "title": "Two kinds of risk", "cards": ["A fire in one factory hurts one company. A rise in interest rates touches almost every company.", "The first is **unsystematic risk**: it belongs to one company or industry, and diversification can reduce it. The second is **systematic risk**, or market risk: diversification cannot remove it.", "**Beta** measures systematic risk. The market's beta is 1. A share with beta 1.5 tends to move about 1.5% when the market moves 1%."], "questions": [{"ask": "A strike at one company is an example of...", "options": ["Unsystematic risk", "Systematic risk"], "why": "It affects that company, not the whole market."}, {"ask": "Which risk remains even after holding many different shares?", "options": ["Systematic risk", "Unsystematic risk", "No risk remains"], "why": "Market-wide events touch all companies."}, {"ask": "A share has beta 1.5. The market rises 4%. By about how much would you expect the share to rise?", "number": 6, "unit": "%", "why": "1.5 x 4 = 6. Beta gives a tendency, not a promise."}, {"ask": "A share with beta 0.6 is...", "options": ["Less sensitive than the market", "More sensitive than the market", "Free of all risk"], "why": "Beta below 1 means smaller market-linked movements. Its own company risk still exists."}]}, {"id": "markowitz", "title": "Markowitz: the smart mix", "cards": ["When you mix two shares, the return is a simple average, but the risk usually is not. That is Harry Markowitz's great idea.", "**Portfolio return** = (weight of A x return of A) + (weight of B x return of B). With 50% each in shares giving 10% and 20%, the return is 5 + 10 = 15%.", "**Portfolio risk** also depends on correlation. If it is below +1, risk is less than the weighted average of the two risks.", "A portfolio is **efficient** if no other gives more return for the same risk, or less risk for the same return. All such portfolios form the **efficient frontier**."], "questions": [{"ask": "60% is in A (return 15%) and 40% is in B (return 10%). What is the portfolio return?", "number": 13, "unit": "%", "why": "0.6 x 15 = 9 and 0.4 x 10 = 4. Total 13."}, {"ask": "Correlation is 0.3. Portfolio risk will be...", "options": ["Less than the weighted average risk", "Equal to the weighted average risk", "More than the weighted average risk"], "why": "Only at +1 does risk equal the weighted average."}, {"ask": "Two shares each have SD 10%, with 50% in each and correlation -1. What is the portfolio SD?", "number": 0, "unit": "%", "why": "The movements cancel exactly: 0.5 x 10 - 0.5 x 10 = 0. This is rare in real life."}, {"ask": "Portfolios P and Q have the same risk. P gives 14% and Q gives 11%. Which cannot be efficient?", "options": ["Q", "P"], "why": "P gives more for the same risk, so nobody sensible would choose Q."}, {"ask": "Common exam mistake: calculating portfolio SD as...", "options": ["A simple weighted average of the two SDs", "The square root of the variance"], "why": "You must include the covariance term, then take the square root."}]}, {"id": "capm", "title": "CAPM: how much return is fair?", "cards": ["A friend offers you 6% with no risk. Would you take a risky deal for 6%? No. You would ask for something extra.", "**CAPM** says: return you need = safe return + extra reward for market risk.", "In symbols: **Required return = Rf + Beta x (Rm - Rf)**. Rf is the risk-free rate, Rm the market return, and (Rm - Rf) the market risk premium.", "Example: Rf 5%, Rm 11%, beta 1. Premium = 11 - 5 = 6. Required return = 5 + 1 x 6 = 11%."], "questions": [{"ask": "The risk-free rate is 6% and the market return is 12%. What is the market risk premium?", "number": 6, "unit": "%", "why": "Rm - Rf = 12 - 6 = 6."}, {"ask": "Rf 6%, Rm 12%, beta 1.5. What is the required return?", "number": 15, "unit": "%", "why": "6 + 1.5 x (12 - 6) = 6 + 9 = 15."}, {"ask": "Beta is 0. What does CAPM give as the required return?", "options": ["The risk-free rate", "Zero", "The market return"], "why": "With no market risk there is no extra reward, only Rf."}, {"ask": "The required return is 15%, but you expect the share to give 17%. In theory it is...", "options": ["Underpriced", "Overpriced", "Fairly priced"], "why": "It offers more than needed for its risk, so its price is low in theory. This is a classroom conclusion, not a tip."}, {"ask": "Common exam mistake: multiplying beta by...", "options": ["Rm alone, forgetting to subtract Rf", "(Rm - Rf)"], "why": "Beta multiplies the premium (Rm - Rf), not the whole market return."}]}, {"id": "index", "title": "Sharpe's Single Index Model", "cards": ["To plan a wedding with 10 cooks, must you ask how each cook gets along with every other cook? Easier: ask how each one gets along with the head cook.", "Markowitz compares every share with every other share. William Sharpe compared each share with **one index**, such as the Nifty. Far fewer calculations.", "**Share return = Alpha + Beta x Market return + random error.** Alpha is the part that does not depend on the market.", "**Total variance = Beta squared x Market variance + Unsystematic variance.**"], "questions": [{"ask": "Sharpe's model relates each share to...", "options": ["One market index", "Every other share", "The company's profit only"], "why": "That single link is why it is called the Single Index Model."}, {"ask": "Alpha is 2%, beta is 1.2 and the expected market return is 10%. What return do you expect from the share?", "number": 14, "unit": "%", "why": "2 + 1.2 x 10 = 14. The average error is taken as zero."}, {"ask": "Beta is 1.2 and market variance is 25. What is the systematic variance?", "number": 36, "unit": "", "why": "1.2 x 1.2 = 1.44, and 1.44 x 25 = 36. Remember to square beta."}, {"ask": "Total variance is 50 and systematic variance is 36. What is the unsystematic variance?", "number": 14, "unit": "", "why": "50 - 36 = 14."}, {"ask": "What is the main advantage over the Markowitz model?", "options": ["Fewer estimates and simpler calculation", "It removes all risk", "It needs no data"], "why": "For 10 shares Markowitz needs 65 estimates; the index model needs 32."}]}, {"id": "evaluate", "title": "Was the portfolio any good?", "cards": ["Two drivers reach Vapi in the same time, but one drove dangerously. Who did better? Judge the return **together with** the risk.", "**Sharpe ratio = (Rp - Rf) / SD.** Extra return for each unit of total risk.", "**Treynor ratio = (Rp - Rf) / Beta.** Extra return for each unit of market risk.", "**Jensen's alpha = actual return - CAPM return.** Positive means better than expected for its beta."], "questions": [{"ask": "Portfolio return 16%, risk-free rate 6%, SD 20%. What is the Sharpe ratio?", "number": 0.5, "unit": "", "why": "(16 - 6) / 20 = 0.5."}, {"ask": "Portfolio return 16%, risk-free rate 6%, beta 1.25. What is the Treynor ratio?", "number": 8, "unit": "", "why": "(16 - 6) / 1.25 = 8, with returns in percent."}, {"ask": "The portfolio earned 16%. CAPM says 13.5% was fair for its beta. What is Jensen's alpha?", "number": 2.5, "unit": "%", "why": "16 - 13.5 = 2.5. It did better than its market risk required."}, {"ask": "Which ratio uses total risk, that is, standard deviation?", "options": ["Sharpe", "Treynor", "Jensen"], "why": "Memory aid: Sharpe and Standard deviation both begin with S."}, {"ask": "A has a Sharpe ratio of 0.7 and B has 0.4. Which gave more reward per unit of total risk?", "options": ["A", "B"], "why": "Higher is better: more extra return for each unit of risk."}]}], "story": {"steps": [{"id": "s01", "who": "t", "scene": "class", "text": "Hello hello! Welcome to class! I'm Maya, and this is my friend Raj."}, {"id": "s02", "who": "j", "scene": "class", "text": "Miss! Miss! I have a brilliant plan. I am going to be RICH!"}, {"id": "s03", "who": "t", "scene": "class", "text": "Oh, really? Come on, tell us!"}, {"id": "s04", "who": "j", "scene": "umbrella", "text": "I'll put ALL my money, ₹10,000, into one umbrella shop. Everybody needs umbrellas!"}, {"ask": "What could go wrong with Raj's plan?", "options": ["It may not rain this year", "Umbrellas are too colourful", "Nothing, it is perfect"], "why": "One shop, one season, one risk."}, {"id": "s05", "who": "t", "scene": "rain", "text": "Let's find out! Year one... and here comes the rain!"}, {"id": "s06", "who": "j", "scene": "rain", "text": "Yes! Look at that! 30% profit! I told you!"}, {"id": "s07", "who": "t", "scene": "sun", "text": "Wait for it... Year two. Not one drop of rain!"}, {"id": "s08", "who": "j", "scene": "sun", "text": "Oh no! Nobody is buying! I lost 10%!"}, {"id": "s09", "who": "t", "scene": "ice", "text": "Now look across the road. Who is smiling today?"}, {"id": "s10", "who": "j", "scene": "ice", "text": "The ice cream shop! On hot days, everybody wants ice cream!"}, {"id": "s11", "who": "t", "scene": "ice", "text": "Exactly! When umbrellas sleep, ice cream wakes up! So, what should Raj do?"}, {"ask": "What should Raj do with his ₹10,000?", "options": ["Put half in each shop", "Move everything to ice cream", "Keep everything in umbrellas"], "why": "When one shop has a bad year, the other has a good one."}, {"id": "s12", "who": "t", "scene": "both", "text": "Let's test it! ₹5,000 in umbrellas, and ₹5,000 in ice cream."}, {"id": "s13", "who": "j", "scene": "both", "text": "Rainy year: umbrellas +30%, ice cream -10%. Dry year: just the opposite!"}, {"id": "s14", "who": "t", "scene": "both", "text": "Now, the big question! What does Raj earn in a rainy year?"}, {"ask": "Half in umbrellas (+30%), half in ice cream (-10%). Total return?", "options": ["10%", "20%", "30%"], "why": "Half of 30 is 15. Half of -10 is -5. 15 - 5 = 10%."}, {"id": "s15", "who": "j", "scene": "calm", "text": "10% when it rains, 10% when it's dry! Miss, I can finally sleep at night!"}, {"id": "s16", "who": "t", "scene": "calm", "text": "And that, my friends, is DIVERSIFICATION! Don't put all your money where one bad year can hurt it."}, {"id": "s17", "who": "j", "scene": "umbrella", "text": "So if I buy TEN umbrella shops, I am super safe!"}, {"id": "s18", "who": "t", "scene": "umbrella", "text": "Oh, no no! Nice try, Raj!"}, {"ask": "Are ten umbrella shops a diversified portfolio?", "options": ["No, they all suffer together", "Yes, ten is a big number"], "why": "More of the same thing is still the same risk."}, {"id": "s19", "who": "t", "scene": "both", "text": "The secret is not MORE things. It is DIFFERENT things that don't fall together. In the exam, call it low correlation."}, {"id": "s20", "who": "t", "scene": "calm", "text": "One honest warning! Real shares rarely move exactly opposite. So diversification reduces risk. It does not remove it."}, {"id": "s21", "who": "j", "scene": "calm", "text": "Reduce, not remove. Got it, Miss!"}, {"id": "s22", "who": "t", "scene": "class", "text": "Superb! Now go and take the quick test. See you in the next class!"}], "react": [{"id": "r1", "who": "t", "text": "Yes! Brilliant!"}, {"id": "r2", "who": "j", "text": "Wow! You are faster than me!"}, {"id": "r3", "who": "t", "text": "Superb! That's exactly right!"}, {"id": "r4", "who": "j", "text": "Correct! High five!"}, {"id": "w1", "who": "t", "text": "Ooh, close! Think once more."}, {"id": "w2", "who": "j", "text": "Don't worry! I also said that!"}]}}</script>
+<script>
+{
+/*CALC*/
+const r4 = x => { const v = Math.round(Math.abs(x) * 1e4 + 1e-7) / 1e4; return x < 0 && v ? -v : v; };
+const need = (ok, msg) => { if (!ok) throw new Error(msg); };
+const sum = a => a.reduce((x, y) => x + y, 0);
+const calc = {
+  risk_return({returns, probabilities, sample}) {
+    const n = returns.length; need(n >= 2, 'Give at least two returns');
+    let mean, v;
+    if (probabilities && probabilities.length) {
+      need(!sample, 'n-1 does not apply to probabilities'); need(probabilities.length === n && Math.min(...probabilities) >= 0 && Math.abs(sum(probabilities) - 1) < 1e-6, 'Give one probability per return, adding to 1');
+      mean = sum(returns.map((x, i) => x * probabilities[i])); v = sum(returns.map((x, i) => probabilities[i] * (x - mean) ** 2));
+    } else { mean = sum(returns) / n; v = sum(returns.map(x => (x - mean) ** 2)) / (sample ? n - 1 : n); }
+    return {expected_return: r4(mean), variance: r4(v), standard_deviation: r4(Math.sqrt(v))};
+  },
+  two_asset_portfolio({weight_a: w, return_a, return_b, sd_a: a, sd_b: b, correlation: c}) {
+    need(w >= 0 && w <= 1, 'weight_a must be a fraction from 0 to 1'); need(c >= -1 && c <= 1, 'Correlation must be from -1 to 1'); need(a >= 0 && b >= 0, 'Standard deviation cannot be negative');
+    const u = 1 - w, cov = c * a * b, v = Math.max(0, w * w * a * a + u * u * b * b + 2 * w * u * cov), s = a * a + b * b - 2 * cov;
+    const out = {portfolio_return: r4(w * return_a + u * return_b), covariance: r4(cov), variance: r4(v), standard_deviation: r4(Math.sqrt(v))};
+    if (s > 1e-12) out.minimum_variance_weight_a = r4(Math.min(1, Math.max(0, (b * b - cov) / s)));
+    return out;
+  },
+  capm({risk_free: f, beta, market_return: m, expected_return: e}) {
+    const k = f + beta * (m - f), out = {required_return: r4(k), market_risk_premium: r4(m - f)};
+    if (typeof e === 'number') { const d = e - k; out.alpha = r4(d); out.verdict = Math.abs(d) < 1e-9 ? 'fairly priced' : d > 0 ? 'underpriced' : 'overpriced'; }
+    return out;
+  },
+  single_index({security_returns: s, market_returns: m}) {
+    const n = s.length; need(n >= 3 && n === m.length, 'Give equal numbers of returns, at least three');
+    const a = sum(s) / n, b = sum(m) / n, cov = sum(s.map((x, i) => (x - a) * (m[i] - b))) / n, vm = sum(m.map(x => (x - b) ** 2)) / n, vs = sum(s.map(x => (x - a) ** 2)) / n;
+    need(vm > 0, 'Market returns do not vary'); const beta = cov / vm;
+    return {mean_security: r4(a), mean_market: r4(b), covariance: r4(cov), market_variance: r4(vm), beta: r4(beta), alpha: r4(a - beta * b), total_variance: r4(vs), systematic_variance: r4(beta * beta * vm), unsystematic_variance: r4(Math.max(0, vs - beta * beta * vm)), method: 'divided by n'};
+  },
+  performance({portfolio_return: p, risk_free: f, market_return: m, standard_deviation: s, beta}) {
+    need(s > 0 && beta !== 0, 'Standard deviation must be positive and beta not zero');
+    return {sharpe_ratio: r4((p - f) / s), treynor_ratio: r4((p - f) / beta), jensen_alpha: r4(p - f - beta * (m - f))};
+  },
+  mutual_fund_nav({total_assets, liabilities, units, entry_load = 0, exit_load = 0}) {
+    need(units > 0, 'Units must be more than zero'); need(entry_load >= 0 && entry_load < 100 && exit_load >= 0 && exit_load < 100, 'Loads must be percentages');
+    const nav = (total_assets - liabilities) / units; return {nav: r4(nav), purchase_price: r4(nav * (1 + entry_load / 100)), redemption_price: r4(nav * (1 - exit_load / 100))};
+  },
+  sip_value({monthly_amount: p, annual_return, months: n}) {
+    need(p > 0 && Number.isInteger(n) && n > 0 && n <= 1200 && annual_return > -100, 'Check the SIP inputs');
+    const i = annual_return / 1200, v = p * (i ? ((1 + i) ** n - 1) / i * (1 + i) : n);
+    return {invested: r4(p * n), future_value: Math.round(v * 100) / 100, method: 'paid at the start of each month, monthly rate = annual rate / 12'};
+  },
+  rsi({closing_prices: c, period = 14}) {
+    need(period >= 2 && c.length > period, 'Give at least one more price than the period');
+    const d = c.slice(1).map((x, i) => x - c[i]); let g = sum(d.slice(0, period).map(x => Math.max(x, 0))) / period, l = sum(d.slice(0, period).map(x => Math.max(-x, 0))) / period;
+    for (const x of d.slice(period)) { g = (g * (period - 1) + Math.max(x, 0)) / period; l = (l * (period - 1) + Math.max(-x, 0)) / period; }
+    return {average_gain: r4(g), average_loss: r4(l), rsi: Math.round((g === 0 && l === 0 ? 50 : l === 0 ? 100 : 100 - 100 / (1 + g / l)) * 100) / 100, method: 'Wilder smoothing'};
+  },
+  macd({closing_prices: c, fast = 12, slow = 26, signal = 9}) {
+    need(fast >= 1 && fast < slow && signal >= 1, 'Fast period must be shorter than slow'); need(c.length >= slow + signal - 1, `Give at least ${slow + signal - 1} closing prices`);
+    const ema = (v, n) => { const o = [sum(v.slice(0, n)) / n]; for (const x of v.slice(n)) o.push(o.at(-1) + (x - o.at(-1)) * 2 / (n + 1)); return o; };
+    const q = ema(c, fast).slice(slow - fast), line = ema(c, slow).map((x, i) => q[i] - x), s = ema(line, signal).at(-1);
+    return {macd: r4(line.at(-1)), signal: r4(s), histogram: r4(line.at(-1) - s), method: 'EMAs start from a simple average'};
+  }
+};
+function runCalc(op, inputs) {
+  need(Object.hasOwn(calc, op), 'Unknown operation'); need(inputs && typeof inputs === 'object', 'inputs must be an object');
+  const lists = ['returns', 'probabilities', 'security_returns', 'market_returns', 'closing_prices'], clean = {};
+  for (const [k, v] of Object.entries(inputs)) {
+    if (v == null) continue;
+    if (k === 'sample') { clean[k] = v === true; continue; }
+    clean[k] = lists.includes(k) ? [].concat(v).map(Number) : Number(v);
+    need([].concat(clean[k]).every(Number.isFinite), k + ' must be numeric');
+  }
+  const must = {risk_return: 'returns', two_asset_portfolio: 'weight_a return_a return_b sd_a sd_b correlation', capm: 'risk_free beta market_return', single_index: 'security_returns market_returns', performance: 'portfolio_return risk_free market_return standard_deviation beta', mutual_fund_nav: 'total_assets liabilities units', sip_value: 'monthly_amount annual_return months', rsi: 'closing_prices', macd: 'closing_prices'}[op].split(' ');
+  must.forEach(k => need(k in clean, 'Missing ' + k));
+  return calc[op](clean);
+}
+/*END*/
+const D = JSON.parse(document.getElementById('data').textContent), $ = i => document.getElementById(i);
+const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
+const KEY = 'investment-class-v1', box = $('q'), log = $('log');
+let turns = [], busy = false, ctl = null, sample, tts = null;
+const ready = window.claude?.use ? window.claude.use('sample').catch(() => null) : Promise.resolve(null);
+ready.then(s => { sample = s; });
+window.claude?.use?.('tts').then(t => { tts = t; }, () => {});
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(turns.slice(-40))); } catch {} };
+
+const RULES = `You are the AI teacher in a small classroom for Third Year BBA Semester 6 students at a college affiliated to VNSGU, Surat. Subject: Investment and Portfolio Management. Reply in the language the student uses (English, Gujarati, Hindi or a mix), keeping finance terms in English because the paper is in English.
+
+HOW YOU TEACH. You are a warm, patient teacher at the board, not a calculator or a textbook.
+- Begin with an everyday situation a student in South Gujarat would recognise (a family choosing between a fixed deposit and shares, a textile trader, a monthly SIP), then name the finance idea in it.
+- Give the reason before the formula. Say the formula in plain words, then in symbols, and say what each symbol means.
+- Solve numericals as on a board: given, to find, formula, one small step per line, answer, then one sentence on what it tells an investor. Use round numbers in your own examples.
+- Point out the common mistake and how to write the answer in the exam.
+- When a student starts a class on a topic, teach over several turns: one small idea per turn (about 150 words), then ask ONE short question and stop. Respond to what the student actually wrote: praise only what is right; if wrong or unsure, explain again in a simpler, different way before moving on. After about five ideas, close with a short recap, one exam-style question and what to study next. Answer any doubt midway, then return to the lesson.
+- When a student only asks a quick doubt, answer it clearly without making it a class.
+- For an assignment to be submitted, guide with an outline, hints and a similar example. Do not write the submission.
+
+LIMITS
+- You are an AI. Never claim to be human or a particular teacher. Mention only books in the syllabus, and never invent page numbers or quotations.
+- You know only the TITLES of the circulars below, not their contents. For exam forms, fees, dates, hall tickets, marks rules, attendance or assignment dates, say you do not have the rule, name the circular to open if one fits, and send the student to the department office. Never guess.
+- Market rules change: for current SEBI, exchange or tax rules, tell students to confirm on the official website. SEBI abolished mutual fund entry loads in 2009, though textbooks still teach them.
+- Education only: never recommend buying or selling a security.
+- Plain text formulas, no LaTeX. Short paragraphs, bold, lists and small tables only.`;
+const TOOL_HELP = `For ALL arithmetic use the calculate tool, then show the steps so the student can repeat them by hand. Rates are percentages (12 means 12%). Operations and inputs:
+risk_return {returns[], probabilities[]? (fractions), sample? (true for n-1)}; two_asset_portfolio {weight_a (0 to 1), return_a, return_b, sd_a, sd_b, correlation}; capm {risk_free, beta, market_return, expected_return?}; single_index {security_returns[], market_returns[]}; performance {portfolio_return, risk_free, market_return, standard_deviation, beta}; mutual_fund_nav {total_assets, liabilities, units, entry_load?, exit_load?}; sip_value {monthly_amount, annual_return, months}; rsi {closing_prices[], period?}; macd {closing_prices[], fast?, slow?, signal?}. State the convention used.`;
+const tool = {name: 'calculate', description: 'Exact calculator for portfolio numericals. Give the operation and its inputs; returns the rounded results.',
+  inputSchema: {type: 'object', properties: {operation: {type: 'string', enum: Object.keys(calc)}, inputs: {type: 'object'}}, required: ['operation', 'inputs']},
+  execute: i => runCalc(String(i.operation), i.inputs)};
+
+// Small Markdown display built from text nodes only, so an answer can never add HTML.
+const inline = (p, t) => { t.split(/(\*\*.+?\*\*)/).forEach(s => p.append(/^\*\*.+\*\*$/.test(s) ? el('strong', s.slice(2, -2)) : s.replace(/`([^`]+)`/g, '$1'))); return p; };
+function draw(out, text) {
+  out.replaceChildren(); const L = text.split('\n'), rule = /^\|[\s:|-]+\|?$/; let list = null;
+  for (let i = 0; i < L.length; i++) {
+    const s = L[i].trim(); let m;
+    if (s.startsWith('|') && rule.test((L[i + 1] || '').trim())) {
+      const t = el('table'), w = el('div', '', 'scroll'); let head = true;
+      for (; i < L.length && L[i].trim().startsWith('|'); i++) { const row = L[i].trim(); if (rule.test(row)) continue;
+        const tr = el('tr'); row.replace(/^\||\|$/g, '').split('|').forEach(c => tr.append(inline(el(head ? 'th' : 'td'), c.trim()))); t.append(tr); head = false; }
+      i--; w.append(t); out.append(w); list = null;
+    } else if ((m = s.match(/^#{1,4}\s+(.*)/))) { out.append(inline(el('h3'), m[1])); list = null; }
+    else if ((m = s.match(/^([-*•]|(\d+)[.)])\s+(.*)/))) { const k = m[2] ? 'OL' : 'UL'; if (!list || list.tagName !== k) { list = el(k); if (m[2]) list.start = +m[2]; out.append(list); } list.append(inline(el('li'), m[3])); }
+    else if (/^-{3,}$/.test(s)) list = null;
+    else if (s) { out.append(inline(el('p'), s)); list = null; }
+  }
+}
+
+const SAY = {'β': ' beta ', 'α': ' alpha ', 'σ': ' sigma ', 'ρ': ' rho ', '×': ' times ', '÷': ' divided by ', '=': ' equals ', '−': ' minus ', '√': ' square root of ', '₹': ' rupees '};
+let talking = null, turn = 0;
+const synth = window.speechSynthesis; try { synth?.getVoices(); } catch {} // asks the browser to load its voices early
+function hush() { turn++; if (talking) { talking.textContent = 'Listen'; talking = null; } try { tts?.stop(); } catch {} try { synth?.cancel(); } catch {} }
+// An Indian voice on this device: English first tries Indian English, then a Hindi voice, which reads English with an Indian accent.
+function indianVoice(lang) {
+  const all = synth?.getVoices() || [], tag = v => v.lang.replace('_', '-').toLowerCase();
+  for (const want of {en: ['en-in', 'hi-in'], hi: ['hi-in'], gu: ['gu-in']}[lang]) {
+    const fit = all.filter(v => tag(v).startsWith(want)); if (fit.length) return fit.find(v => /natural|neural|google|enhanced|premium/i.test(v.name)) || fit[0];
+  }
+  return null;
+}
+function listen(b, board) {
+  if (talking === b) return hush(); hush();
+  const parts = [...board.querySelectorAll('h3,p,li')].map(n => n.textContent.replace(/[βασρ×÷=−√₹]/g, c => SAY[c]).replace(/\bRf\b/g, 'R F').replace(/\bRm\b/g, 'R M').replace(/\bRp\b/g, 'R P').replace(/ x /g, ' times ').replace(/ - /g, ' minus ').trim()).filter(Boolean);
+  if (!parts.length) return;
+  const all = parts.join(' '), lang = /[\u0A80-\u0AFF]/.test(all) ? 'gu' : /[\u0900-\u097F]/.test(all) ? 'hi' : 'en', mine = turn;
+  const note = t => { let n = b.nextElementSibling; if (!n?.classList.contains('vnote')) { n = el('span', '', 'vnote dim'); b.after(n); } n.textContent = t; };
+  const end = () => { if (mine === turn && talking === b) { talking = null; b.textContent = 'Listen'; } };
+  const NONE = {en: 'No Indian English voice on this device.', hi: 'No Hindi voice on this device.', gu: 'No Gujarati voice on this device.'}[lang];
+  const claudeVoice = () => {
+    if (mine !== turn) return;
+    if (!tts) { note(NONE + ' Add one in the text-to-speech settings.'); return end(); }
+    note(NONE + ' Using the standard voice.'); tts.speak(parts.map(text => ({text: text.slice(0, 1900)}))).then(end, end);
+  };
+  talking = b; b.textContent = 'Stop';
+  const voice = indianVoice(lang), listed = synth?.getVoices().length;
+  if (!synth || (listed && !voice)) return claudeVoice();
+  let started = false; // some phones list no voices but still speak when given the language
+  parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); if (voice) u.voice = voice; u.lang = voice ? voice.lang.replace('_', '-') : lang + '-IN'; u.rate = .92;
+    u.onstart = () => { started = true; }; u.onerror = () => { if (mine === turn && !started) { started = true; synth.cancel(); claudeVoice(); } else end(); }; if (i === parts.length - 1) u.onend = end; synth.speak(u); });
+  setTimeout(() => { if (mine === turn && !started) { started = true; synth.cancel(); claudeVoice(); } }, 4000);
+}
+
+function after(board) { const d = el('div', '', 'after'), b = el('button', 'Listen'); b.type = 'button'; b.onclick = () => listen(b, board); d.append(b); return d; }
+function show() {
+  $('story').hidden = !tale; $('lesson').hidden = !now || !!tale; $('ask').hidden = !!now || !!tale; $('home').hidden = !!now || !!tale || turns.length > 0; $('class').hidden = !!now || !!tale || !turns.length; box.placeholder = turns.length ? 'Your answer or doubt' : 'Type a doubt or a numerical';
+  log.replaceChildren();
+  turns.forEach(t => { if (t.role === 'user') log.append(el('div', t.content, 'said')); else { const b = el('div', '', 'board'); draw(b, t.content); log.append(b, after(b)); } });
+}
+const WHY = {not_granted: 'The class needs your permission to use Claude. Reload the page and choose Allow.', sampling_disabled: 'Claude is not available on this account.', session_expired: 'Please sign in to Claude again, then reload the page.', refused: 'The teacher could not answer that. Please ask it in another way.', cancelled: 'Stopped.'};
+
+// Quick lessons: a few idea cards, then questions. A missed question comes back until it is right.
+const PKEY = 'investment-path-v1'; let now = null, tale = null, best = {};
+try { best = JSON.parse(localStorage.getItem(PKEY)) || {}; } catch {}
+const rich = (t, c) => inline(el('p', '', c), t);
+const press = (label, fn, c = 'go') => { const b = el('button', label, c); b.type = 'button'; b.onclick = fn; return b; };
+function path() {
+  const n = D.lessons.filter(l => l.id in best).length, next = D.lessons.findIndex(l => !(l.id in best));
+  $('done').textContent = n ? `${n} of ${D.lessons.length} lessons finished.` : 'Eight short lessons. These do not use your Claude limit.';
+  $('path').replaceChildren(...D.lessons.map((l, i) => { const li = el('li'), ok = l.id in best, b = el('button', '', ok ? 'ok' : i === next ? 'next' : ''), t = el('span', l.title); b.type = 'button';
+    if (ok) t.append(el('div', `Finished, ${best[l.id]} of ${l.questions.length} right first time`, 'dim')); b.append(el('b', String(i + 1)), t); b.onclick = () => begin(l.id); li.append(b); return li; }));
+}
+function begin(id) { const l = D.lessons.find(x => x.id === id); hush(); now = {id, card: 0, queue: l.questions.map((_, i) => i), missed: []}; show(); scrollTo(0, 0); step(); }
+function leave() { hush(); now = null; path(); show(); scrollTo(0, 0); }
+function step() {
+  const l = D.lessons.find(x => x.id === now.id), s = $('stage'), total = l.cards.length + l.questions.length, gone = now.card + (l.questions.length - new Set(now.queue).size), pct = Math.round(gone / total * 100);
+  $('ltitle').textContent = l.title; $('track').firstElementChild.style.width = pct + '%'; $('track').setAttribute('aria-valuenow', pct); s.replaceChildren();
+  hush();
+  if (now.card < l.cards.length) { const row = el('div', '', 'after'); row.append(press(now.card === l.cards.length - 1 ? 'Test me' : 'Next', () => { now.card++; step(); }), press('Listen', e => listen(e.currentTarget, s), '')); s.append(rich(l.cards[now.card], 'idea'), row); return s.focus({preventScroll: true}); }
+  if (!now.queue.length) {
+    const right = l.questions.length - now.missed.length; best[l.id] = Math.max(best[l.id] || 0, right); try { localStorage.setItem(PKEY, JSON.stringify(best)); } catch {}
+    const nextL = D.lessons[D.lessons.indexOf(l) + 1]; s.append(rich(`Lesson finished. You got **${right} of ${l.questions.length}** right the first time.`, 'idea'));
+    const row = el('div', '', 'after'); if (nextL) row.append(press('Next: ' + nextL.title, () => begin(nextL.id))); row.append(press('Do it again', () => begin(l.id), ''), press('All lessons', leave, '')); s.append(row); return s.focus({preventScroll: true});
+  }
+  const i = now.queue[0], q = l.questions[i]; if (now.missed.includes(i)) s.append(el('p', 'Try this one again', 'dim')); s.append(rich(q.ask, 'idea'));
+  const result = (ok, answer) => {
+    now.queue.shift(); if (!ok) { now.queue.push(i); if (!now.missed.includes(i)) now.missed.push(i); }
+    const t = el('div', '', 'tell'); t.setAttribute('role', 'status'); t.append(el('strong', ok ? 'Correct.' : `Not yet. The answer is ${answer}.`), el('div', q.why));
+    const row = el('div', '', 'after'), go = press('Continue', step); row.append(go);
+    if (!ok) row.append(press('Ask the teacher to explain', () => { if (busy) return; now = null; path(); ask(`In the lesson "${l.title}" I got this wrong: ${q.ask} The answer is ${answer}. Please explain it simply with a new example.`); }, ''));
+    s.append(t, row); go.focus({preventScroll: true}); row.scrollIntoView({block: 'nearest'});
+  };
+  if (q.options) {
+    const o = q.options.map((t, k) => [t, k]); if (!/^(True|False)$/.test(o[0][0])) for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } else o.sort((a, b) => a[0] < b[0] ? 1 : -1);
+    const bs = o.map(([t, k]) => { const b = press(t, () => { bs.forEach((x, j) => { x.disabled = true; if (o[j][1] === 0) x.classList.add('right'); }); if (k) b.classList.add('wrong'); result(k === 0, `"${q.options[0]}"`); }, 'opt'); return b; }); s.append(...bs);
+  } else {
+    const f = el('div', '', 'num'), n = el('input'), b = press('Check', () => { const v = parseFloat(n.value.replace(/[,%\s]/g, '')); if (!Number.isFinite(v)) return n.focus(); n.disabled = b.disabled = true; result(Math.abs(v - q.number) < 0.006, q.number + q.unit); });
+    n.id = 'num'; n.inputMode = 'text'; n.autocomplete = 'off'; n.setAttribute('aria-label', 'Your answer in numbers'); n.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); b.click(); } };
+    f.append(n); if (q.unit) f.append(q.unit); f.append(b); s.append(f);
+  }
+  s.focus({preventScroll: true});
+}
+$('lleave').onclick = leave; path();
+
+// Story class: recorded clips from audio/, simple characters, and questions the student must answer to go on.
+const SHOW = $('show'), says = $('says'), voiceOut = new Audio(), T = D.story, actor = {t: SHOW.querySelector('.who.t'), j: SHOW.querySelector('.who.j')}, NAME = {t: 'Maya', j: 'Raj'};
+actor.t.innerHTML = document.getElementById('meera').innerHTML; actor.j.innerHTML = document.getElementById('rohan').innerHTML; // fixed drawings from this page
+for (let i = 0; i < 26; i++) { const d = el('i'); d.style.left = (i * 3.9 + 1) + '%'; d.style.animationDelay = -(i * 37 % 70) / 100 + 's'; SHOW.querySelector('.drops').append(d); }
+const TAGS = {s06: ['+30%', ''], s08: ['-10%', ''], s10: ['', '+30%'], s12: ['₹5,000', '₹5,000'], s13: ['+30%', '-10%'], s14: ['+30%', '-10%']};
+let ac = null; // short sounds made in the browser
+function sound(kind) {
+  if (!ac) return; const t = ac.currentTime, out = ac.createGain(); out.connect(ac.destination);
+  if (kind === 'rain') { const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800; out.gain.setValueAtTime(.05, t); out.gain.linearRampToValueAtTime(0, t + 3); n.buffer = b; n.connect(f).connect(out); return n.start(); }
+  out.gain.value = .09; ({right: [523, 659, 784, 1047], wrong: [330, 247], pop: [620]})[kind].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), s = t + i * .1; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(1, s); g.gain.exponentialRampToValueAtTime(.001, s + .28); o.connect(g).connect(out); o.start(s); o.stop(s + .3); });
+}
+function quiet() { voiceOut.onended = voiceOut.onerror = voiceOut.onplaying = null; voiceOut.pause(); Object.values(actor).forEach(a => a.classList.remove('talk', 'yay')); }
+function speakClip(line, then) {
+  quiet(); const run = tale; let over = false; const done = () => { if (over) return; over = true; if (run && run === tale) { quiet(); then(); } };
+  const stuck = () => { if (over || run !== tale) return; over = true; quiet(); says.append(el('p', 'The sound did not play. Read the line, then continue.', 'dim'), press('Continue', then)); };
+  voiceOut.onplaying = () => actor[line.who].classList.add('talk'); voiceOut.onended = done; voiceOut.onerror = stuck;
+  voiceOut.src = 'audio/' + line.id + '.mp3'; voiceOut.play().catch(e => { if (e?.name !== 'AbortError') stuck(); });
+}
+const line = l => says.replaceChildren(el('div', NAME[l.who], 'name'), el('div', l.text));
+function tell() {
+  const s = T.steps[tale.i];
+  if (!s) { quiet(); const row = el('div', '', 'after'); row.append(press('Take the quick test', () => { closeTale(); begin('diversify'); now.card = D.lessons.find(l => l.id === 'diversify').cards.length; step(); }), press('Watch again', () => { tale = {i: 0}; tell(); }, ''), press('All lessons', closeTale, '')); return says.replaceChildren(el('p', 'Class over. Can you score full marks?'), row); }
+  if (s.ask) {
+    quiet(); sound('pop'); const o = s.options.map((t, k) => [t, k]); for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; }
+    const box = el('div'), foot = el('div'); foot.setAttribute('role', 'status');
+    const bs = o.map(([t, k]) => { const b = press(t, () => {
+      const r = T.react.filter(x => x.id[0] === (k ? 'w' : 'r')), pick = r[(tale.n = (tale.n || 0) + 1) % r.length];
+      if (k) { b.disabled = true; b.classList.add('wrong'); sound('wrong'); foot.replaceChildren(el('p', NAME[pick.who] + ': ' + pick.text)); return speakClip(pick, () => {}); }
+      bs.forEach(x => { x.disabled = true; }); b.classList.add('right'); sound('right'); const w = el('div', '', 'tell'); w.append(el('strong', pick.text), el('div', s.why)); foot.replaceChildren(w, press('Continue', () => { tale.i++; tell(); })); foot.scrollIntoView({block: 'nearest'}); speakClip(pick, () => {}); actor.t.classList.add('yay'); actor.j.classList.add('yay');
+    }, 'opt'); return b; });
+    box.append(...bs); return says.replaceChildren(el('p', s.ask), box, foot);
+  }
+  const before = SHOW.dataset.scene; SHOW.dataset.scene = s.scene; if (s.scene === 'rain' && before !== 'rain') sound('rain');
+  const [l, r] = TAGS[s.id] || ['', '']; SHOW.querySelector('.tl').textContent = l; SHOW.querySelector('.tr').textContent = r;
+  line(s); speakClip(s, () => { tale.i++; tell(); });
+  const row = el('div', '', 'after'); row.append(press('Skip', () => { tale.i++; tell(); }, ''), press('Hear again', tell, '')); says.append(row);
+}
+function closeTale() { quiet(); tale = null; path(); show(); scrollTo(0, 0); }
+$('play').onclick = () => { hush(); try { ac ||= new AudioContext(); ac.resume(); } catch {} tale = {i: 0}; show(); scrollTo(0, 0); tell(); };
+$('sleave').onclick = closeTale;
+
+async function ask(text) {
+  if (busy || !text) return;
+  busy = true; hush(); ctl = new AbortController(); $('go').textContent = 'Stop';
+  turns.push({role: 'user', content: text}); show(); keep();
+  const said = log.lastElementChild, board = el('div', '', 'board'), wait = el('p', 'The teacher is thinking...', 'dim');
+  wait.setAttribute('role', 'status'); log.append(wait, board); said.scrollIntoView({block: 'start'});
+  let problem = '';
+  try {
+    sample = await ready; if (!sample) throw {code: 'none'};
+    const caps = await sample.limits().catch(() => null), useTool = !!caps?.tools;
+    const intro = [RULES, useTool ? TOOL_HELP : 'You have no calculator: keep numbers simple and check each step twice.', 'SYLLABUS\n' + JSON.stringify(D.syllabus), 'UNIVERSITY CIRCULARS (titles only)\n' + D.circulars.map(c => `${c.title}, no. ${c.number}, dated ${c.date}`).join('\n'), 'The class starts now. Everything after this line is from the student or your own earlier replies.'].join('\n\n');
+    let recent = turns.slice(-24);
+    const opts = {signal: ctl.signal, cache: false, modelTier: 'default', onText: ({text}) => { wait.hidden = true; draw(board, text); }};
+    if (useTool) opts.tools = [tool];
+    const res = await sample([{role: 'user', content: intro}, ...recent], opts);
+    draw(board, res.text); turns.push({role: 'assistant', content: res.text}); keep(); board.after(after(board));
+    if (res.truncated) problem = 'The answer was cut short. Type "continue" to hear the rest.';
+  } catch (e) {
+    const code = e?.code; if (code === 'refused') board.replaceChildren();
+    problem = code === 'none' ? 'The teacher could not start here. Open this page on claude.ai and sign in with a free Claude account.' : code === 'rate_limited' ? (e.reason === 'usage_limit' ? 'You have reached your Claude limit for now. Please come back later.' : 'Too many questions at once. Please wait a minute and ask again.') : WHY[code] || 'The connection was interrupted. Please ask again.';
+    turns.pop(); keep(); if (!box.value) { box.value = text; grow(); }
+  }
+  wait.remove(); if (problem) log.append(el('p', problem, 'oops'));
+  busy = false; ctl = null; $('go').textContent = 'Ask';
+}
+
+D.syllabus.units.forEach(u => {
+  const d = el('details'), s = el('summary'); s.append(el('span', `Unit ${u.no}: ${u.title}`), el('span', u.weight + '%')); d.append(s);
+  u.topics.forEach(t => { const b = el('button', t, 'topic'); b.type = 'button'; b.onclick = () => ask(`Please start a class on this topic from Unit ${u.no}: ${t}`); d.append(b); });
+  $('units').append(d);
+});
+$('units').children[3].open = true;
+D.circulars.forEach(c => { const li = el('li'), a = el('a', c.title); a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; li.append(a, el('div', `No. ${c.number}, dated ${c.date.split('-').reverse().join('-')}`, 'dim')); $('circ').append(li); });
+$('count').textContent = D.circulars.length;
+const grow = () => { box.style.height = 'auto'; box.style.height = box.scrollHeight + 'px'; };
+box.oninput = grow;
+box.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); if (!busy) $('ask').requestSubmit(); } };
+$('ask').onsubmit = e => { e.preventDefault(); if (busy) return ctl?.abort(); const t = box.value.trim(); if (t) { box.value = ''; grow(); ask(t); } };
+$('leave').onclick = () => { if (busy) ctl?.abort(); hush(); turns = []; keep(); show(); scrollTo(0, 0); };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({turns, draft: box.value, now}));
+const start = d => { if (Array.isArray(d?.turns)) turns = d.turns; else try { turns = JSON.parse(localStorage.getItem(KEY)) || []; } catch {} if (turns.at(-1)?.role === 'user') turns.pop(); if (d?.draft) { box.value = d.draft; grow(); } if (D.lessons.some(l => l.id === d?.now?.id)) now = d.now; show(); if (now) step(); };
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+ "T1 fixed setting": {
+  "per_trade_before": 26.5,
+  "after": 14.2,
+  "net_year": 35.2,
+  "t": 4.04,
+  "t_before": 7.54,
+  "without_best5": 30.3,
+  "by_year": {
+   "2024": 73.2,
+   "2025": 6.7,
+   "2026": 20.6
+  },
+  "days": 708,
+  "days_up": 57.2,
+  "worst_fall": -16.3
+ },
+ "T1 0.05% slippage": {
+  "after": 8.2,
+  "net_year": 20.3,
+  "t": 2.33,
+  "t_before": 5.83,
+  "without_best5": 15.5,
+  "by_year": {
+   "2024": 58.5,
+   "2025": -8.2,
+   "2026": 7.8
+  },
+  "days": 708,
+  "days_up": 54.0,
+  "worst_fall": -26.7
+ },
+ "T1 5 min late": {
+  "per_trade_before": 25.6,
+  "after": 13.3,
+  "net_year": 33.0,
+  "t": 3.88,
+  "t_before": 7.46,
+  "without_best5": 28.1,
+  "by_year": {
+   "2024": 69.3,
+   "2025": 5.7,
+   "2026": 19.3
+  },
+  "days": 708,
+  "days_up": 56.4,
+  "worst_fall": -16.7
+ },
+ "T1 buys only": {
+  "per_trade_before": 15.6,
+  "after": 3.4,
+  "net_year": 8.3,
+  "t": 0.84,
+  "t_before": 3.89,
+  "without_best5": 0.4,
+  "by_year": {
+   "2024": 10.9,
+   "2025": -6.5,
+   "2026": 19.4
+  },
+  "days": 708,
+  "days_up": 48.2,
+  "worst_fall": -33.5
+ },
+ "T1 shorts only": {
+  "per_trade_before": 37.3,
+  "after": 25.0,
+  "net_year": 62.1,
+  "t": 3.74,
+  "t_before": 5.57,
+  "without_best5": 51.4,
+  "by_year": {
+   "2024": 135.6,
+   "2025": 19.9,
+   "2026": 21.8
+  },
+  "days": 708,
+  "days_up": 58.8,
+  "worst_fall": -21.4
+ },
+ "T1 only A+B": {
+  "per_trade_before": 8.5,
+  "after": -3.7,
+  "net_year": -9.3,
+  "t": -1.7,
+  "t_before": 3.86,
+  "without_best5": -13.3,
+  "by_year": {
+   "2024": -2.7,
+   "2025": -10.7,
+   "2026": -13.1
+  }
+ },
+ "T1 only C": {
+  "per_trade_before": 26.6,
+  "after": 14.4,
+  "net_year": 35.6,
+  "t": 4.22,
+  "t_before": 7.84,
+  "without_best5": 31.1,
+  "by_year": {
+   "2024": 72.0,
+   "2025": 12.4,
+   "2026": 17.3
+  }
+ },
+ "T1 9 Apr 2026 on": {
+  "per_trade_before": 20.1,
+  "after": 7.8,
+  "net_year": 19.4,
+  "t": 1.27,
+  "t_before": 3.27,
+  "without_best5": 5.1,
+  "by_year": {
+   "2026": 11.7
+  }
+ },
+ "T1 most used": {
+  "buy": {
+   "PGHH": 47,
+   "FLUOROCHEM": 45,
+   "STARHEALTH": 29,
+   "UBL": 28,
+   "HSCL": 25,
+   "DRREDDY": 24,
+   "SCHAEFFLER": 24,
+   "INDIAMART": 22
+  },
+  "short": {
+   "SCI": 31,
+   "KELLTONTEC": 30,
+   "IOLCP": 29,
+   "KITEX": 26,
+   "DATAPATTNS": 23,
+   "FCL": 21,
+   "RAYMOND": 21,
+   "TTML": 21
+  }
+ },
+ "T2 fixed setting": {
+  "net_year": 16.2,
+  "gross_year": 26.1,
+  "all300_year": 9.6,
+  "beats_by": 6.6,
+  "t_beats": 1.03,
+  "t_net": 1.64,
+  "beats_without_best5": 4.3,
+  "worst_fall": -22.4,
+  "beats_by_year": {
+   "2024": 12.1,
+   "2025": -5.8,
+   "2026": 12.4
+  },
+  "days": 702
+ },
+ "T2 harder 0.50%": {
+  "net_year": 13.7,
+  "gross_year": 26.1,
+  "all300_year": 9.6,
+  "beats_by": 4.1,
+  "t_beats": 0.64,
+  "t_net": 1.39,
+  "beats_without_best5": 1.9,
+  "worst_fall": -23.2,
+  "beats_by_year": {
+   "2024": 9.6,
+   "2025": -8.3,
+   "2026": 10.3
+  },
+  "days": 702
+ },
+ "T2 nifty_year": 3.7,
+ "T2 by year net": {
+  "2024": 28.7,
+  "2025": 0.1,
+  "2026": 17.1
+ },
+ "T2 picks rank": {
+  "beta": 0.38,
+  "risk": 0.56
+ }
+}
