@@ -47,3 +47,20 @@
 - Rules and patterns on 60-minute candles are repeated on group C.
 - Costs as before (0.12%); a harder case uses 0.05% slippage each side, as group C shares are smaller.
 - **Pass (60 minutes):** after charges, group C 2022-2026 shows a profit, still a profit without its best 5 days, and t above 2; and the never-seen days also show a profit.
+
+# Fifth study: own indicators, events, market and flows (written before its results)
+
+Learning is walk-forward: every year is predicted by a model that saw only earlier years.
+
+- **Track 1, same day:** own indicators at 10:15, 11:15, 12:15, 13:15 and 14:15, long the best and short the worst shares until 15:15. Cost 0.12%. Choose on 2018-2023.
+- **Track 2, swing:** decide after the close, buy at the next opening price, hold 1, 3, 5 or 10 days, best 10, 20 or 50 of the 300 most traded shares *as known on that day*. Buy only. Cost 0.30% per round trip (delivery STT 0.1% + 0.1%, stamp duty, exchange, depository, slippage). Choose on 2013-2023.
+- **Track 3, Nifty timing:** hold a Nifty fund or cash, from trend, VIX, breadth and foreign flows. Cost 0.05% per switch. Choose on 2013-2023.
+- **Own indicators:** event shock (market-adjusted jump x unusual volume) and its age, share of a gap kept by the close, overnight-minus-daytime strength, quiet accumulation, market-adjusted momentum and reversal, squeeze, sector strength, same-time-of-day habit, opening volume surprise, breadth, VIX change, foreign flows (used one day late, as published).
+- **Fair comparison:** Track 2 must beat an equal holding of the same 300 shares, Track 3 must beat holding the Nifty.
+- **One setting per track** goes to the final period, Jan 2024 to 13 Nov 2026, once.
+- **Pass:** choosing period: t above 3 (many settings are tried). Final period: profit after costs, better than the comparison, still so without the best 5 days, and with slippage doubled. A track that fails the choosing step is not opened in the final period.
+
+**Correction to Track 2, made after seeing uncorrected choosing-period results and before opening the final period:**
+The price set leaves out companies that later failed or merged. They are added back from a second NSE set (July 2017 on), leaving out companies that only changed name. A share that stops trading is sold at its last known price. A share opening 4.5% or more higher is not bought. Cost is raised from 0.30% to 0.40% (the fixed depository fee is large on small positions); the harder case is 0.50%. The choosing step now needs t above 3 on 2013-2023 *and* t above 2 on 2018-2023 alone, where the company list is complete.
+
+**Fixed for the final period:** Track 2 = best 10 shares, held 10 days (choosing step: beats the 300 shares by 12.8% a year, t 3.96; 2.96 on 2018-2023). Track 3 failed the choosing step (no rule beat the Nifty), so it is not opened.
